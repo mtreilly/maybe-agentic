@@ -1,5 +1,4 @@
 # Upstream repository and selected skill. One pair per line.
-emilkowalski/skills animate
 emilkowalski/skills animate-expo
 emilkowalski/skills animation-vocabulary
 emilkowalski/skills break-ui

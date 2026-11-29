@@ -6,7 +6,6 @@ Selected skills managed with Vercel's skills CLI. CLI commands use version 1.7.0
 
 Selected skills from [emilkowalski/skills](https://github.com/emilkowalski/skills), including their supporting files:
 
-- [animate](.agents/skills/animate/SKILL.md)
 - [animate-expo](.agents/skills/animate-expo/SKILL.md)
 - [animation-vocabulary](.agents/skills/animation-vocabulary/SKILL.md)
 - [break-ui](.agents/skills/break-ui/SKILL.md)
@@ -47,7 +46,7 @@ From [jakubkrehel/skills](https://github.com/jakubkrehel/skills):
 - [better-ui](.agents/skills/better-ui/SKILL.md): polish surfaces and icons with exact values for nested border radius, optical alignment, shadows, image outlines and icon states.
 - [better-writing](.agents/skills/better-writing/SKILL.md): write and review interface copy, from labels and errors to empty states and confirmations, in the product's voice.
 
-Each skill hands neighbouring concerns to its siblings, and all eight are installed. `better-interface` also points to upstream `interface-review` for diff-scoped reviews, which is not installed here. All eight are in the `frontend` profile and `all`.
+Each skill hands neighbouring concerns to its siblings, and all eight are installed. `better-interface` also points to upstream `interface-review` for diff-scoped reviews, which is not installed here. `better-motion` replaces `animate` for web motion; upstream `animate-expo` and `mobile-native` still mention `animate`. All eight are in the `frontend` profile and `all`.
 
 Our own skills:
 

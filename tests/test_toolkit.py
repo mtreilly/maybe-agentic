@@ -144,13 +144,13 @@ with patch('pathlib.Path.home', return_value=Path({str(global_home)!r})):
         self.assertEqual(core.returncode, 0, core.stderr)
         self.assertIn('--skill blast-radius ', core.stdout)
         self.assertIn('--skill verification-skill ', core.stdout)
-        self.assertNotIn('--skill animate ', core.stdout)
+        self.assertNotIn('--skill better-motion ', core.stdout)
         self.assertNotIn('--skill teach ', core.stdout)
         explicit_core = self.command(system_bash, str(root / 'setup.sh'), '--dry-run', '--profile', 'core')
         self.assertEqual(explicit_core.returncode, 0, explicit_core.stderr)
         result = self.command(system_bash, str(root / 'setup.sh'), '--dry-run', '--profile', 'frontend', '--profile', 'backend', '--profile', 'mobile', '--profile', 'personal')
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertIn('--skill animate ', result.stdout)
+        self.assertIn('--skill better-motion ', result.stdout)
         self.assertIn('--skill architecture-guardrails ', result.stdout)
         self.assertIn('--skill write-swift ', result.stdout)
         self.assertIn('--skill poteto-mode ', result.stdout)
@@ -178,7 +178,7 @@ with open(os.environ['SETUP_TEST_LOG'], 'a') as output:
         stub.chmod(0o755)
         env = {'PATH': str(binary) + os.pathsep + os.environ['PATH'], 'SETUP_TEST_LOG': str(log)}
         result = self.command('bash', str(root / 'setup.sh'), '--update', '--skill', 'blast-radius',
-                              '--skill', 'animate', '--skill', 'blast-radius', '--agent', 'pi', env=env)
+                              '--skill', 'break-ui', '--skill', 'blast-radius', '--agent', 'pi', env=env)
         self.assertEqual(result.returncode, 0, result.stderr)
         calls = [json.loads(line) for line in log.read_text().splitlines()]
         self.assertEqual(len(calls), 3)

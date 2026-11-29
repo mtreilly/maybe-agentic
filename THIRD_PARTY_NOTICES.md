@@ -8,7 +8,7 @@ file; this document covers material that arrived without one.
 
 | Component | Location | License |
 | --- | --- | --- |
-| [emilkowalski/skills](https://github.com/emilkowalski/skills) | `.agents/skills/{animate, animate-expo, animation-vocabulary, break-ui, emil-design-eng, find-animation-opportunities, improve-animations, mobile-native, prototype, review-animations, write-swift}` | MIT |
+| [emilkowalski/skills](https://github.com/emilkowalski/skills) | `.agents/skills/{animate-expo, animation-vocabulary, break-ui, emil-design-eng, find-animation-opportunities, improve-animations, mobile-native, prototype, review-animations, write-swift}` | MIT |
 | [warpdotdev/common-skills](https://github.com/warpdotdev/common-skills) `skill-doctor` | `.agents/skills/skill-doctor/` | MIT |
 | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) `security-audit` | `.agents/skills/security-audit/` | MIT |
 | [jakubkrehel/skills](https://github.com/jakubkrehel/skills) | `.agents/skills/{better-accessibility, better-colors, better-interface, better-layout, better-motion, better-typography, better-ui, better-writing}` | MIT |
