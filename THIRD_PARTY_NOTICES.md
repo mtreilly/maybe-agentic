@@ -11,7 +11,7 @@ file; this document covers material that arrived without one.
 | [emilkowalski/skills](https://github.com/emilkowalski/skills) | `.agents/skills/{animate, animate-expo, animation-vocabulary, break-ui, emil-design-eng, find-animation-opportunities, improve-animations, mobile-native, prototype, review-animations, write-swift}` | MIT |
 | [warpdotdev/common-skills](https://github.com/warpdotdev/common-skills) `skill-doctor` | `.agents/skills/skill-doctor/` | MIT |
 | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) `security-audit` | `.agents/skills/security-audit/` | MIT |
-| [jakubkrehel/skills](https://github.com/jakubkrehel/skills) | `.agents/skills/{better-accessibility, better-typography, better-ui}` | MIT |
+| [jakubkrehel/skills](https://github.com/jakubkrehel/skills) | `.agents/skills/{better-accessibility, better-colors, better-layout, better-motion, better-typography, better-ui, better-writing}` | MIT |
 | [@pierre/diffs](https://www.npmjs.com/package/@pierre/diffs) 1.5.2 (bundled build) | `.agents/skills/skill-doctor/assets/pierre-diffs.js` | Apache-2.0 |
 | Dependencies declared by `@pierre/diffs`: Shiki, vscode-oniguruma, lru_map, hast-util-to-html, diff, @pierre/theme | same bundle | MIT / BSD-3-Clause / Apache-2.0 |
 

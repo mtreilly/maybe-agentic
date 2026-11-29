@@ -39,10 +39,14 @@ This is the single-repository starting point from Cloudflare's [Build your own v
 From [jakubkrehel/skills](https://github.com/jakubkrehel/skills):
 
 - [better-accessibility](.agents/skills/better-accessibility/SKILL.md): review and fix keyboard and focus behaviour, ARIA, accessible names, forms, screen-reader announcements, motion and zoom against WCAG 2.2.
+- [better-colors](.agents/skills/better-colors/SKILL.md): build and check colour systems: generate palettes, name semantic tokens, convert between formats and measure contrast.
+- [better-layout](.agents/skills/better-layout/SKILL.md): set grouping, alignment, reading order, responsive structure and room for translated text, so a layout survives resizing, translation and mirroring.
+- [better-motion](.agents/skills/better-motion/SKILL.md): decide what should animate and build it, with exact duration, easing, scale and distance, plus recipes for enters, exits, icon swaps, shared layout animation and drag.
 - [better-typography](.agents/skills/better-typography/SKILL.md): set and review how text renders, from type scale and spacing to font features, wrapping, truncation and punctuation.
 - [better-ui](.agents/skills/better-ui/SKILL.md): polish surfaces and icons with exact values for nested border radius, optical alignment, shadows, image outlines and icon states.
+- [better-writing](.agents/skills/better-writing/SKILL.md): write and review interface copy, from labels and errors to empty states and confirmations, in the product's voice.
 
-These skills hand layout, colour, motion and copy to sibling `better-*` skills that are not installed here. All three are in the `frontend` profile and `all`.
+Each skill hands neighbouring concerns to its siblings, and all seven are installed. They also mention the upstream `better-interface` review skill, which is not installed here. All seven are in the `frontend` profile and `all`.
 
 Our own skills:
 

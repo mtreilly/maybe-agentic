@@ -13,8 +13,12 @@ emilkowalski/skills write-swift
 warpdotdev/common-skills skill-doctor
 cloudflare/security-audit-skill security-audit
 jakubkrehel/skills better-accessibility
+jakubkrehel/skills better-colors
+jakubkrehel/skills better-layout
+jakubkrehel/skills better-motion
 jakubkrehel/skills better-typography
 jakubkrehel/skills better-ui
+jakubkrehel/skills better-writing
 ./skills/ui-performance ui-performance
 ./skills/systematic-debugging systematic-debugging
 ./skills/codebase-design codebase-design

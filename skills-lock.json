@@ -55,6 +55,24 @@
       "skillPath": "skills/better-accessibility/SKILL.md",
       "computedHash": "c17ee1ce314fd6fbc8d0016163cd4836cc80e70218985ce6f47be8396f537380"
     },
+    "better-colors": {
+      "source": "jakubkrehel/skills",
+      "sourceType": "github",
+      "skillPath": "skills/better-colors/SKILL.md",
+      "computedHash": "67b8dc45ed05ca4329d3a654a5b036bfc3fb584437f1887fb9b7b77ccf7793dc"
+    },
+    "better-layout": {
+      "source": "jakubkrehel/skills",
+      "sourceType": "github",
+      "skillPath": "skills/better-layout/SKILL.md",
+      "computedHash": "b434b4fe900671fadb017a5588259f56462080750b58514f27b42766c723c28d"
+    },
+    "better-motion": {
+      "source": "jakubkrehel/skills",
+      "sourceType": "github",
+      "skillPath": "skills/better-motion/SKILL.md",
+      "computedHash": "73511bc127b97f4c8912213403e963d9e4dce75a94deffdc0d939b2de6c30d21"
+    },
     "better-typography": {
       "source": "jakubkrehel/skills",
       "sourceType": "github",
@@ -66,6 +84,12 @@
       "sourceType": "github",
       "skillPath": "skills/better-ui/SKILL.md",
       "computedHash": "6088a24836c0568d8b9960ea63ec3136162cbbae74b49c5472843917831fb799"
+    },
+    "better-writing": {
+      "source": "jakubkrehel/skills",
+      "sourceType": "github",
+      "skillPath": "skills/better-writing/SKILL.md",
+      "computedHash": "17d5689e01131289d8d6754b9c763fd40f88e04567638d6bbd6881ed1121f85f"
     },
     "blast-radius": {
       "source": "./skills/blast-radius",
