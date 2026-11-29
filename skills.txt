@@ -14,6 +14,7 @@ warpdotdev/common-skills skill-doctor
 cloudflare/security-audit-skill security-audit
 jakubkrehel/skills better-accessibility
 jakubkrehel/skills better-colors
+jakubkrehel/skills better-interface
 jakubkrehel/skills better-layout
 jakubkrehel/skills better-motion
 jakubkrehel/skills better-typography

@@ -61,6 +61,12 @@
       "skillPath": "skills/better-colors/SKILL.md",
       "computedHash": "67b8dc45ed05ca4329d3a654a5b036bfc3fb584437f1887fb9b7b77ccf7793dc"
     },
+    "better-interface": {
+      "source": "jakubkrehel/skills",
+      "sourceType": "github",
+      "skillPath": "skills/better-interface/SKILL.md",
+      "computedHash": "e6fc2ba3b0edbd451ab94a0944a2418f162b20ac2014e2da370d2ee21d197f12"
+    },
     "better-layout": {
       "source": "jakubkrehel/skills",
       "sourceType": "github",
