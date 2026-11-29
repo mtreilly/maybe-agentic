@@ -176,7 +176,13 @@ Global checks use `~/.agents/skills` and `~/.agents/.skill-lock.json`
 (or `$XDG_STATE_HOME/skills/.skill-lock.json` when configured). The pinned CLI
 omits global lock records for local-source installs; doctor compares those copies
 to our source files and requires lock records for upstream selections.
-Claude's link directory honors `CLAUDE_CONFIG_DIR`; additional Codex/OpenCode
+Claude's link directory honors `CLAUDE_CONFIG_DIR`, unless a profile sync
+command is on `PATH` (`CLAUDE_PROFILE_SYNC`, default `sync-claude-profiles`).
+That command treats `~/.claude/skills` as the source and deletes profile links
+missing there at each session start. So global setup then writes Claude links to
+`~/.claude/skills` with `CLAUDE_CONFIG_DIR` unset and runs the sync afterwards,
+and doctor requires the link in both `~/.claude/skills` and the active profile.
+Set `CLAUDE_PROFILE_SYNC=` to turn this off. Additional Codex/OpenCode
 discovery candidates honor `CODEX_HOME` and `XDG_CONFIG_HOME`. Codex/OpenCode
 use the shared canonical root under the pinned installer; Pi's installer links
 live under `~/.pi/agent/skills`.

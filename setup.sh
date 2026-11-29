@@ -27,6 +27,9 @@ Default agents: codex, claude-code, opencode, pi.
   -h, --help    Show this help.
 
 Profiles select installation/update entries; existing extra skills are retained.
+Global Claude Code links go to ~/.claude when CLAUDE_PROFILE_SYNC (default:
+sync-claude-profiles) is on PATH; that command then mirrors them into profile
+config dirs. Set CLAUDE_PROFILE_SYNC= to disable.
 Requires Python 3, Node.js, npm/npx, Git, and network access for installation or updates.
 EOF
 }
@@ -99,6 +102,21 @@ if [[ "$scope" == global ]]; then
   install_args=(--global)
 fi
 
+# A profile sync command (sync-claude-profiles) treats ~/.claude/skills as the
+# source and prunes profile links missing there. Links the CLI writes only into
+# $CLAUDE_CONFIG_DIR are deleted at the next session start, so write to
+# ~/.claude and let the sync mirror them.
+claude_sync="${CLAUDE_PROFILE_SYNC-sync-claude-profiles}"
+cli_env=()
+if [[ "$scope" == global && -n "$claude_sync" && " ${agents[*]} " == *" claude-code "* ]] \
+  && command -v "$claude_sync" >/dev/null 2>&1; then
+  if [[ -n "${CLAUDE_CONFIG_DIR:-}" ]]; then
+    cli_env=(env -u CLAUDE_CONFIG_DIR)
+  fi
+else
+  claude_sync=""
+fi
+
 if "$update"; then printf 'Refreshing selected skills from declared sources.\n'; fi
 
 printf 'Skill source: %s\nInstallation scope: %s\n' "$repo_dir" "$scope"
@@ -110,7 +128,12 @@ while read -r source skill extra; do
   fi
   # Reinstall from the manifest so updates also repair links and install missing
   # skills. Both modes refresh upstream content and our maintained local sources.
-  run npx --yes "skills@$cli_version" add "$source" --skill "$skill" --agent "${agents[@]}" "${install_args[@]}" --yes
+  run ${cli_env[@]+"${cli_env[@]}"} npx --yes "skills@$cli_version" add "$source" --skill "$skill" --agent "${agents[@]}" "${install_args[@]}" --yes
 done <<< "$selection"
 
-run npx --yes "skills@$cli_version" list --agent "${agents[@]}" "${install_args[@]}"
+run ${cli_env[@]+"${cli_env[@]}"} npx --yes "skills@$cli_version" list --agent "${agents[@]}" "${install_args[@]}"
+
+if [[ -n "$claude_sync" ]]; then
+  printf 'Mirroring Claude Code links into profiles with %s.\n' "$claude_sync"
+  run "$claude_sync"
+fi

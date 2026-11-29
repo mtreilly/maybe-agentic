@@ -18,7 +18,9 @@ class ToolkitTests(unittest.TestCase):
 
     def command(self, *args, cwd=ROOT, env=None):
         return subprocess.run(args, cwd=cwd, capture_output=True, text=True, timeout=20,
-                              env={**os.environ, 'PYTHONDONTWRITEBYTECODE': '1', **(env or {})})
+                              env={**os.environ, 'PYTHONDONTWRITEBYTECODE': '1',
+                                   # Never run the machine's real profile sync from tests.
+                                   'CLAUDE_PROFILE_SYNC': '', **(env or {})})
 
     def toolkit(self):
         root = self.root / 'toolkit'
@@ -204,6 +206,81 @@ with open(os.environ['SETUP_TEST_LOG'], 'a') as output:
         calls = [json.loads(line) for line in log.read_text().splitlines()]
         self.assertNotIn('--global', calls[-2]['args'])
         self.assertIn('./skills/blast-radius', calls[-2]['args'])
+
+    def test_setup_writes_claude_links_to_base_when_profile_sync_exists(self):
+        root = self.toolkit()
+        binary = self.root / 'bin'
+        binary.mkdir()
+        log = self.root / 'cli.jsonl'
+        for name in ['npx', 'fake-profile-sync']:
+            stub = binary / name
+            stub.write_text(f"#!{sys.executable}\n" + """import json, os, sys
+with open(os.environ['SETUP_TEST_LOG'], 'a') as output:
+    output.write(json.dumps({'cmd': os.path.basename(sys.argv[0]), 'args': sys.argv[1:],
+                             'claude': os.environ.get('CLAUDE_CONFIG_DIR')}) + '\\n')
+""")
+            stub.chmod(0o755)
+        env = {'PATH': str(binary) + os.pathsep + os.environ['PATH'], 'SETUP_TEST_LOG': str(log),
+               'CLAUDE_CONFIG_DIR': str(self.root / 'profile'), 'CLAUDE_PROFILE_SYNC': 'fake-profile-sync'}
+        result = self.command('bash', str(root / 'setup.sh'), '--skill', 'blast-radius', env=env)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        calls = [json.loads(line) for line in log.read_text().splitlines()]
+        self.assertEqual([call['cmd'] for call in calls], ['npx', 'npx', 'fake-profile-sync'])
+        self.assertEqual({call['claude'] for call in calls[:2]}, {None})
+        log.unlink()
+        result = self.command('bash', str(root / 'setup.sh'), '--local', '--skill', 'blast-radius', env=env)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        calls = [json.loads(line) for line in log.read_text().splitlines()]
+        self.assertEqual([call['cmd'] for call in calls], ['npx', 'npx'])
+        self.assertEqual({call['claude'] for call in calls}, {str(self.root / 'profile')})
+
+    def test_global_doctor_requires_base_and_profile_claude_links_with_profile_sync(self):
+        root = self.toolkit()
+        home = self.root / 'user'
+        canonical = home / '.agents/skills'
+        canonical.parent.mkdir(parents=True)
+        shutil.copytree(root / '.agents/skills', canonical)
+        shutil.copy2(root / 'skills-lock.json', home / '.agents/.skill-lock.json')
+        binary = self.root / 'bin'
+        binary.mkdir()
+        (binary / 'fake-profile-sync').write_text('#!/bin/sh\n')
+        (binary / 'fake-profile-sync').chmod(0o755)
+        base, profile = home / '.claude/skills', home / '.claude-personal/skills'
+        for directory in [base, profile, home / '.pi/agent/skills']:
+            directory.mkdir(parents=True)
+        for skill in canonical.iterdir():
+            (home / '.pi/agent/skills' / skill.name).symlink_to(skill)
+            (profile / skill.name).symlink_to(skill)
+        env = {'PATH': str(binary) + os.pathsep + os.environ['PATH'], 'CODEX_HOME': str(home / '.codex'),
+               'XDG_CONFIG_HOME': str(home / '.config'), 'XDG_STATE_HOME': '',
+               'CLAUDE_CONFIG_DIR': str(home / '.claude-personal'), 'CLAUDE_PROFILE_SYNC': 'fake-profile-sync'}
+        launcher = f"""import runpy, sys
+from pathlib import Path
+from unittest.mock import patch
+sys.path.insert(0, {str(root / 'scripts')!r})
+sys.argv = [{str(root / 'scripts/doctor.py')!r}, *sys.argv[1:]]
+with patch('pathlib.Path.home', return_value=Path({str(home)!r})):
+    runpy.run_path({str(root / 'scripts/doctor.py')!r}, run_name='__main__')
+"""
+        # Links only in the profile dir: the sync would prune them, so this fails.
+        result = self.command(sys.executable, '-B', '-c', launcher, '--json', env=env)
+        data = json.loads(result.stdout)
+        self.assertEqual(result.returncode, 1, result.stdout)
+        self.assertEqual(data['claude_profile_mirror'], str(profile))
+        self.assertTrue(any('claude-code link' in e and str(base) in e for e in data['errors']))
+        for skill in canonical.iterdir():
+            (base / skill.name).symlink_to(skill)
+        result = self.command(sys.executable, '-B', '-c', launcher, '--json', env=env)
+        self.assertEqual(result.returncode, 0, result.stdout)
+        (profile / 'handoff').unlink()
+        result = self.command(sys.executable, '-B', '-c', launcher, '--json', env=env)
+        self.assertEqual(result.returncode, 1, result.stdout)
+        self.assertTrue(any('profile link missing' in e for e in json.loads(result.stdout)['errors']))
+        # Without a sync command the profile dir is the only Claude root, as before.
+        result = self.command(sys.executable, '-B', '-c', launcher, '--json', env={**env, 'CLAUDE_PROFILE_SYNC': ''})
+        data = json.loads(result.stdout)
+        self.assertIsNone(data['claude_profile_mirror'])
+        self.assertTrue(any('handoff: claude-code link' in e and str(profile) in e for e in data['errors']))
 
     def test_snapshot_script_refuses_existing_arms_and_repo_named_with(self):
         script = ROOT / 'skills/agents-md-eval/scripts/make-eval-snapshot.sh'

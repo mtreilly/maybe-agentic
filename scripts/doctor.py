@@ -147,6 +147,9 @@ def paths(scope):
     canonical = (home if scope == 'global' else ROOT) / '.agents' / 'skills'
     if scope == 'global':
         claude = Path(os.environ.get('CLAUDE_CONFIG_DIR', '').strip() or home / '.claude') / 'skills'
+        mirror = claude_mirror(home, claude)
+        if mirror:
+            claude, mirror = home / '.claude' / 'skills', claude
         codex = Path(os.environ.get('CODEX_HOME', '').strip() or home / '.codex') / 'skills'
         opencode = Path(os.environ.get('XDG_CONFIG_HOME', '').strip() or home / '.config') / 'opencode' / 'skills'
         pi = home / '.pi' / 'agent' / 'skills'
@@ -154,12 +157,32 @@ def paths(scope):
         lock = Path(state_home) / 'skills' / '.skill-lock.json' if state_home else home / '.agents' / '.skill-lock.json'
         roots = {'codex': canonical, 'opencode': canonical, 'claude-code': claude, 'pi': pi}
         candidates = {'codex': [canonical, codex], 'opencode': [canonical, opencode],
-                      'claude-code': [claude], 'pi': [pi, canonical]}
+                      'claude-code': [claude] + ([mirror] if mirror else []), 'pi': [pi, canonical]}
     else:
+        mirror = None
         lock = ROOT / 'skills-lock.json'
         roots = {agent: ROOT / directory / 'skills' for agent, directory in AGENTS.items()}
         candidates = {agent: [directory] for agent, directory in roots.items()}
-    return canonical, lock, roots, candidates
+    return canonical, lock, roots, candidates, mirror
+
+
+def claude_mirror(home, claude):
+    """Profile skills dir kept in step with ~/.claude/skills by a sync command, if any.
+
+    setup.sh writes global Claude Code links to ~/.claude when CLAUDE_PROFILE_SYNC
+    (default sync-claude-profiles) is on PATH; the sync prunes profile links that
+    ~/.claude lacks, so both places must hold the link.
+    """
+    command = os.environ.get('CLAUDE_PROFILE_SYNC', 'sync-claude-profiles')
+    base = home / '.claude' / 'skills'
+    if not command or not shutil.which(command) or claude == base:
+        return None
+    try:
+        if claude.resolve() == base.resolve():
+            return None
+    except (OSError, RuntimeError):
+        pass
+    return claude
 
 
 def candidate(path):
@@ -182,7 +205,7 @@ def check(profiles, agents, scope):
     selected = select(profiles)
     for profile in sorted((ROOT / 'profiles').glob('*.json')):
         select([profile.stem])
-    canonical, lock_path, roots, candidate_roots = paths(scope)
+    canonical, lock_path, roots, candidate_roots, claude_mirror_root = paths(scope)
     if lock_path.is_file():
         lock = json.loads(lock_path.read_text())
         if not isinstance(lock, dict) or not isinstance(lock.get('skills'), dict):
@@ -231,13 +254,20 @@ def check(profiles, agents, scope):
                                        'candidates': locations, 'ambiguous': ambiguous}
             if installation['state'] != 'present' or installation['resolved_source'] != expected['resolved_source']:
                 errors.append(f'{name}: {agent} link missing, broken, or points to a different owner ({installation["path"]})')
+            if agent == 'claude-code' and claude_mirror_root:
+                mirrored = candidate(claude_mirror_root / name)
+                if mirrored['state'] != 'present' or mirrored['resolved_source'] != expected['resolved_source']:
+                    errors.append(f'{name}: claude-code profile link missing or stale ({mirrored["path"]}); run setup.sh or sync-claude-profiles')
             for location in locations:
                 if location['state'] in ['broken', 'invalid']:
                     errors.append(f'{name}: {agent} discovery entry is {location["state"]}: {location["path"]}')
             if ambiguous:
                 warnings.append(f'{name}: {agent} has competing discovery sources; runtime precedence is not inferred')
     # Only this manifest's entries are required; foreign installations are left alone.
-    for directory in set(roots[agent] for agent in agents) - {canonical}:
+    link_dirs = set(roots[agent] for agent in agents) - {canonical}
+    if claude_mirror_root and 'claude-code' in agents:
+        link_dirs.add(claude_mirror_root)
+    for directory in link_dirs:
         if directory.is_dir():
             for entry in directory.iterdir():
                 if entry.is_symlink() and not entry.exists():
@@ -253,6 +283,7 @@ def check(profiles, agents, scope):
             warnings.append(f'{command}: client CLI unavailable; discovery cannot be exercised')
     return {'status': 'fail' if errors else 'pass', 'scope': scope, 'root': str(ROOT),
             'canonical_root': str(canonical), 'lockfile': str(lock_path),
+            'claude_profile_mirror': str(claude_mirror_root) if claude_mirror_root else None,
             'profiles': profiles or ['core'], 'agents': agents, 'selected': list(selected),
             'extra_installed': sorted(installed - set(selected)), 'unmanaged_installed': unmanaged,
             'unlocked_local': [name for name, source in selected.items() if scope == 'global' and source.startswith('./') and name not in locked],
