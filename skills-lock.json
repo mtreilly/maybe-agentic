@@ -39,6 +39,11 @@
       "sourceType": "local",
       "computedHash": "7f764ec3e4f672a6b02c63a4d67a9b1471d01b9a451d463fbbfa4c34b80fdb9b"
     },
+    "be-delusional": {
+      "source": "./skills/be-delusional",
+      "sourceType": "local",
+      "computedHash": "8137e6c343bcf66be0cebe41405fdcad177d99dec323c2a50e2fb5d9b6200386"
+    },
     "benchmark-checklist": {
       "source": "./skills/benchmark-checklist",
       "sourceType": "local",

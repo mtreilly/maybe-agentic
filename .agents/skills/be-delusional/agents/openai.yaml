@@ -1,0 +1,5 @@
+interface:
+  display_name: "Be Delusional"
+  short_description: "Escalate a task 10x–100x with an executable invariant and proof bar"
+policy:
+  allow_implicit_invocation: false

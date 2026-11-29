@@ -32,6 +32,7 @@ cloudflare/security-audit-skill security-audit
 ./skills/reflect reflect
 ./skills/automate-me automate-me
 ./skills/poteto-mode poteto-mode
+./skills/be-delusional be-delusional
 ./skills/deslop-code deslop-code
 ./skills/deslop-writing deslop-writing
 ./skills/project-quality-setup project-quality-setup
