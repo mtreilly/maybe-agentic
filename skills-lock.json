@@ -49,6 +49,18 @@
       "sourceType": "local",
       "computedHash": "ac65dfcabff0d753b081ee1629b1e02ffa683fc53fc1d83a8597fb6d453b5aff"
     },
+    "better-accessibility": {
+      "source": "jakubkrehel/skills",
+      "sourceType": "github",
+      "skillPath": "skills/better-accessibility/SKILL.md",
+      "computedHash": "c17ee1ce314fd6fbc8d0016163cd4836cc80e70218985ce6f47be8396f537380"
+    },
+    "better-typography": {
+      "source": "jakubkrehel/skills",
+      "sourceType": "github",
+      "skillPath": "skills/better-typography/SKILL.md",
+      "computedHash": "4438224807c8bf5d7c8f44c2d99ca84b6d1d9d56547ff602d0af2baeccb435f1"
+    },
     "better-ui": {
       "source": "jakubkrehel/skills",
       "sourceType": "github",

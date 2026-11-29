@@ -38,7 +38,11 @@ This is the single-repository starting point from Cloudflare's [Build your own v
 
 From [jakubkrehel/skills](https://github.com/jakubkrehel/skills):
 
-- [better-ui](.agents/skills/better-ui/SKILL.md): polish surfaces and icons with exact values for nested border radius, optical alignment, shadows, image outlines and icon states. It defers typography, accessibility, layout, colour and motion to sibling `better-*` skills that are not installed here. Included in the `frontend` profile and `all`.
+- [better-accessibility](.agents/skills/better-accessibility/SKILL.md): review and fix keyboard and focus behaviour, ARIA, accessible names, forms, screen-reader announcements, motion and zoom against WCAG 2.2.
+- [better-typography](.agents/skills/better-typography/SKILL.md): set and review how text renders, from type scale and spacing to font features, wrapping, truncation and punctuation.
+- [better-ui](.agents/skills/better-ui/SKILL.md): polish surfaces and icons with exact values for nested border radius, optical alignment, shadows, image outlines and icon states.
+
+These skills hand layout, colour, motion and copy to sibling `better-*` skills that are not installed here. All three are in the `frontend` profile and `all`.
 
 Our own skills:
 
