@@ -12,6 +12,7 @@ emilkowalski/skills review-animations
 emilkowalski/skills write-swift
 warpdotdev/common-skills skill-doctor
 cloudflare/security-audit-skill security-audit
+jakubkrehel/skills better-ui
 ./skills/ui-performance ui-performance
 ./skills/systematic-debugging systematic-debugging
 ./skills/codebase-design codebase-design

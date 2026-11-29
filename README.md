@@ -36,6 +36,10 @@ Ask the agent to "use security-audit to audit this codebase" for a full audit. S
 
 This is the single-repository starting point from Cloudflare's [Build your own vulnerability harness](https://blog.cloudflare.com/build-your-own-vulnerability-harness), with six phases in the current upstream version. Installing it does not configure the article's fleet orchestration, database, production triage, or automated fixing pipeline.
 
+From [jakubkrehel/skills](https://github.com/jakubkrehel/skills):
+
+- [better-ui](.agents/skills/better-ui/SKILL.md): polish surfaces and icons with exact values for nested border radius, optical alignment, shadows, image outlines and icon states. It defers typography, accessibility, layout, colour and motion to sibling `better-*` skills that are not installed here. Included in the `frontend` profile and `all`.
+
 Our own skills:
 
 - [design-review](skills/design-review/SKILL.md): review UI/UX designs in quick mode (single screen/screenshot) or full 14-lens mode, with evidence labels, live accessibility checks, strengths to preserve, severity, scores, and prioritised improvements. Included in `frontend` and `mobile`.
