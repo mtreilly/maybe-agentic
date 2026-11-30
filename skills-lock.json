@@ -107,6 +107,11 @@
       "sourceType": "local",
       "computedHash": "ed867c7edf18e290722b9e5f5445171a8f6a0330bd4fd280ccf1db3c1130f0fe"
     },
+    "colab-offload": {
+      "source": "./skills/colab-offload",
+      "sourceType": "local",
+      "computedHash": "43bb1a5aebbf1561b1380d3e3683a5ca07eeb7e5587b265f97e874029350d4c9"
+    },
     "correct": {
       "source": "./skills/correct",
       "sourceType": "local",

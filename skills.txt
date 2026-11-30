@@ -47,6 +47,7 @@ jakubkrehel/skills better-writing
 ./skills/quality-gate-audit quality-gate-audit
 ./skills/prune-tests prune-tests
 ./skills/agents-md-eval agents-md-eval
+./skills/colab-offload colab-offload
 ./skills/artifact-integrity artifact-integrity
 ./skills/design-review design-review
 ./skills/db-migrations db-migrations

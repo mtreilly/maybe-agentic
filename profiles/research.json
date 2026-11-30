@@ -1,5 +1,5 @@
 {
-  "description": "Core plus codebase explanation, rationale archaeology, decision logs, reflection, writing cleanup, and agent setup evaluation.",
+  "description": "Core plus codebase explanation, rationale archaeology, decision logs, reflection, writing cleanup, agent setup evaluation, and Colab compute offloads.",
   "extends": [
     "core"
   ],
@@ -11,6 +11,7 @@
     "correct",
     "deslop-writing",
     "skill-doctor",
-    "agents-md-eval"
+    "agents-md-eval",
+    "colab-offload"
   ]
 }

@@ -52,6 +52,7 @@ Our own skills:
 
 - [design-review](skills/design-review/SKILL.md): review UI/UX designs in quick mode (single screen/screenshot) or full 14-lens mode, with evidence labels, live accessibility checks, strengths to preserve, severity, scores, and prioritised improvements. Included in `frontend` and `mobile`.
 - [agents-md-eval](skills/agents-md-eval/SKILL.md): empirically evaluate `AGENTS.md`, `CLAUDE.md`, and repository docs using a two-stage multi-model ablation (Stage 1 blank-`AGENTS.md` discoverability quiz, Stage 2 un-hinted A/B task adherence). Explicit-invocation only; report-only by default. Included in `research`.
+- [colab-offload](skills/colab-offload/SKILL.md) helps evaluate and run reproducible research jobs, accelerator experiments, and self-contained Linux builds or tests on Google Colab. Included in the `research` profile.
 - [feature-planning](skills/feature-planning/SKILL.md): scope an ambiguous feature or multi-step change into concrete invariants, non-goals, riskiest-unknown-first slices, and completion evidence before coding. Included in `core`.
 - [test-design](skills/test-design/SKILL.md): design and write high-signal behavioral tests at the boundary callers depend on. Included in `core`.
 - [prune-tests](skills/prune-tests/SKILL.md): trim redundant tests and rewrite brittle private-state assertions while preserving regression coverage. Opt-in specialist (`./setup.sh --skill prune-tests`).
