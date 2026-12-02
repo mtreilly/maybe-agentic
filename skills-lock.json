@@ -222,6 +222,11 @@
       "sourceType": "local",
       "computedHash": "46d868c05d23431c629621ba27a456c4aaca19a09ebfcbb84b95ed3943dc121f"
     },
+    "reframe": {
+      "source": "./skills/reframe",
+      "sourceType": "local",
+      "computedHash": "cc502831f2614c45c8214dcba8afaf2725ffc82637ddd7727f7e5c1e847fe9a8"
+    },
     "review-animations": {
       "source": "emilkowalski/skills",
       "sourceType": "github",

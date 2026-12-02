@@ -40,6 +40,7 @@ jakubkrehel/skills better-writing
 ./skills/automate-me automate-me
 ./skills/poteto-mode poteto-mode
 ./skills/be-delusional be-delusional
+./skills/reframe reframe
 ./skills/deslop-code deslop-code
 ./skills/deslop-writing deslop-writing
 ./skills/project-quality-setup project-quality-setup
