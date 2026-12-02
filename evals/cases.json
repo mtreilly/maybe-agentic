@@ -84,6 +84,7 @@
     {"prompt": "Fix the coupon validation bug", "expected": ["systematic-debugging"], "cluster": "core"},
     {"prompt": "Recommend missing baseline lint and test checks for this new repo", "expected": ["project-quality-setup"], "cluster": "quality"},
     {"prompt": "Our CI checks pass even when nested packages fail lint — audit the checking gates", "expected": ["quality-gate-audit"], "cluster": "quality"},
+    {"prompt": "Audit this codebase for deadlock freedom, coyote time, hitstop, perceived latency, graceful degradation, and information scent", "expected": ["systems-feel-audit"], "cluster": "review"},
     {"prompt": "Enforce our documented rule that UI code must only import generated API clients", "expected": ["architecture-guardrails"], "cluster": "guardrails"},
     {"prompt": "Agents keep making the same wrong date-parsing mistake across PRs — stop this recurring failure", "expected": ["correct"], "cluster": "guardrails"},
     {"prompt": "Design the types and module interface before we implement the billing client", "expected": ["codebase-design"], "cluster": "design-refactor"},

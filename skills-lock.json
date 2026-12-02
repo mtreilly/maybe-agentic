@@ -260,6 +260,11 @@
       "sourceType": "local",
       "computedHash": "49f2935a789f18ae0b290ebb0e052bfb925b147389c2b5c4e545d2f355305f86"
     },
+    "systems-feel-audit": {
+      "source": "./skills/systems-feel-audit",
+      "sourceType": "local",
+      "computedHash": "423fb923e898513d7f62aeaad7c8f615a1fe6798823ed11b93278a44dbdb3565"
+    },
     "teach": {
       "source": "./skills/teach",
       "sourceType": "local",
