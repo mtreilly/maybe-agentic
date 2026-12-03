@@ -12,6 +12,7 @@ file; this document covers material that arrived without one.
 | [warpdotdev/common-skills](https://github.com/warpdotdev/common-skills) `skill-doctor` | `.agents/skills/skill-doctor/` | MIT |
 | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) `security-audit` | `.agents/skills/security-audit/` | MIT |
 | [jakubkrehel/skills](https://github.com/jakubkrehel/skills) | `.agents/skills/{better-accessibility, better-colors, better-interface, better-layout, better-motion, better-typography, better-ui, better-writing}` | MIT |
+| [janestreet/agent_skills](https://github.com/janestreet/agent_skills) `socratic-tutor` | `.agents/skills/socratic-tutor/` | MIT |
 | [@pierre/diffs](https://www.npmjs.com/package/@pierre/diffs) 1.5.2 (bundled build) | `.agents/skills/skill-doctor/assets/pierre-diffs.js` | Apache-2.0 |
 | Dependencies declared by `@pierre/diffs`: Shiki, vscode-oniguruma, lru_map, hast-util-to-html, diff, @pierre/theme | same bundle | MIT / BSD-3-Clause / Apache-2.0 |
 
@@ -486,6 +487,37 @@ Source: https://github.com/rsms/js-lru (MIT). The package ships no license file;
 MIT License
 
 Copyright (c) 2010-2016 Rasmus Andersson <https://rsms.me/>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+
+---
+
+## janestreet/agent_skills
+
+Source: https://github.com/janestreet/agent_skills
+
+```text
+The MIT License
+
+Copyright (c) 2026 Jane Street Group, LLC <opensource-contacts@janestreet.com>
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

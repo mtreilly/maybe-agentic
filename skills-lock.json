@@ -164,6 +164,11 @@
       "sourceType": "local",
       "computedHash": "4e7cdc846c594102b6ea3488e6ef15a27309c6f49199755f96a96f258f6ef9ed"
     },
+    "frontend-systems-audit": {
+      "source": "./skills/frontend-systems-audit",
+      "sourceType": "local",
+      "computedHash": "552f859feb34d6fcf7c1375f726319dc97107bc201c83e5c69c2eb2360141cdd"
+    },
     "handoff": {
       "source": "./skills/handoff",
       "sourceType": "local",
@@ -254,6 +259,12 @@
       "sourceType": "github",
       "skillPath": ".agents/skills/skill-doctor/SKILL.md",
       "computedHash": "30931b68b6fe24705073e0f2a720df286974e9dd097e837e099372e85764a878"
+    },
+    "socratic-tutor": {
+      "source": "janestreet/agent_skills",
+      "sourceType": "github",
+      "skillPath": "socratic-tutor/SKILL.md",
+      "computedHash": "d44d08b1e73497507542e785d2219414314794c96f4b8878d454f284fea95270"
     },
     "statechart": {
       "source": "./skills/statechart",

@@ -21,6 +21,7 @@
     "ui-performance",
     "untangle-codebase",
     "find-state-machines",
-    "design-review"
+    "design-review",
+    "frontend-systems-audit"
   ]
 }

@@ -19,6 +19,7 @@ jakubkrehel/skills better-motion
 jakubkrehel/skills better-typography
 jakubkrehel/skills better-ui
 jakubkrehel/skills better-writing
+janestreet/agent_skills socratic-tutor
 ./skills/ui-performance ui-performance
 ./skills/systematic-debugging systematic-debugging
 ./skills/codebase-design codebase-design
@@ -48,6 +49,7 @@ jakubkrehel/skills better-writing
 ./skills/quality-gate-audit quality-gate-audit
 ./skills/systems-feel-audit systems-feel-audit
 ./skills/backend-systems-audit backend-systems-audit
+./skills/frontend-systems-audit frontend-systems-audit
 ./skills/prune-tests prune-tests
 ./skills/agents-md-eval agents-md-eval
 ./skills/colab-offload colab-offload
