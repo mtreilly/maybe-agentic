@@ -98,6 +98,7 @@
     {"prompt": "Trim duplicate tests and brittle private-state assertions from this test suite", "expected": ["prune-tests"], "cluster": "testing"},
     {"prompt": "Plan a zero-downtime Postgres column rename and backfill across rolling deploys", "expected": ["db-migrations"], "cluster": "backend"},
     {"prompt": "Production 500s spiked after deploy — triage Sentry errors and Cloudflare logs", "expected": ["incident-triage"], "cluster": "backend"},
+    {"prompt": "Audit our backend server for dual writes, authn vs authz gaps, PII redaction, control vs data plane coupling, query batching, and Durable Object hazards", "expected": ["backend-systems-audit"], "cluster": "backend"},
     {"prompt": "Break this ambiguous multi-tenant export feature into a concrete implementation plan before coding", "expected": ["feature-planning"], "cluster": "planning"},
     {"prompt": "Review this single checkout screenshot for usability and accessibility issues", "expected": ["design-review"], "cluster": "frontend"},
     {"prompt": "Save a handoff for a fresh session", "expected": ["handoff"], "explicit": true, "cluster": "explicit-only"},

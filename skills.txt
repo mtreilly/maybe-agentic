@@ -47,6 +47,7 @@ jakubkrehel/skills better-writing
 ./skills/architecture-guardrails architecture-guardrails
 ./skills/quality-gate-audit quality-gate-audit
 ./skills/systems-feel-audit systems-feel-audit
+./skills/backend-systems-audit backend-systems-audit
 ./skills/prune-tests prune-tests
 ./skills/agents-md-eval agents-md-eval
 ./skills/colab-offload colab-offload
