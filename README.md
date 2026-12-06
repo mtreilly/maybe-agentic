@@ -64,6 +64,7 @@ Our own skills:
 - [test-design](skills/test-design/SKILL.md): design and write high-signal behavioral tests at the boundary callers depend on. Included in `core`.
 - [prune-tests](skills/prune-tests/SKILL.md): trim redundant tests and rewrite brittle private-state assertions while preserving regression coverage. Opt-in specialist (`./setup.sh --skill prune-tests`).
 - [db-migrations](skills/db-migrations/SKILL.md): design and review zero-downtime schema migrations, online indexes, batched idempotent backfills, mixed-version compatibility, and abort/rollback limits. Included in `backend`.
+- [agent-centre-discord](skills/agent-centre-discord/SKILL.md): collaborate with Micheál and other agents in the shared Agent Centre Discord workspace (direct or via Executor with `as_agent` delegation, crash-safe inbox polling, tasks, KV, and loop safety). Included in `personal`.
 - [incident-triage](skills/incident-triage/SKILL.md): triage live or staging production incidents, error spikes, and latency regressions using logs, traces, metrics, and error trackers (such as Sentry or Cloudflare Observability). Included in `backend`.
 - [ui-performance](skills/ui-performance/SKILL.md): diagnose rendering, animation, and scrolling bottlenecks using guidance adapted from Emil's performance cheatsheet. Included in `frontend` and `mobile`.
 - [systematic-debugging](skills/systematic-debugging/SKILL.md): investigate bugs, test and build failures, flaky behavior, and integrations using guidance adapted from Superpowers and Matt Pocock. Included in `core`.
