@@ -1,6 +1,11 @@
 {
   "version": 1,
   "skills": {
+    "agent-centre-discord": {
+      "source": "./skills/agent-centre-discord",
+      "sourceType": "local",
+      "computedHash": "573e4057fc07ba18b703a29d91c0e1ceaea5cc80c3585b6d25aabefcfc6ac99f"
+    },
     "agents-md-eval": {
       "source": "./skills/agents-md-eval",
       "sourceType": "local",
@@ -248,6 +253,11 @@
       "sourceType": "github",
       "skillPath": "skills/security-audit/SKILL.md",
       "computedHash": "98b97aad2873b3b9a8e064007c25e7827b493ba27fda8bfbdb41dab586767973"
+    },
+    "shell-audit": {
+      "source": "./skills/shell-audit",
+      "sourceType": "local",
+      "computedHash": "a679f41f5fc1b5f1c4a34301d39dfb242ceeb126d9824091a4cb9014ec3b1b12"
     },
     "show-me-your-work": {
       "source": "./skills/show-me-your-work",

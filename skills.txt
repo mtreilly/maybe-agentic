@@ -59,4 +59,5 @@ janestreet/agent_skills socratic-tutor
 ./skills/incident-triage incident-triage
 ./skills/test-design test-design
 ./skills/feature-planning feature-planning
+./skills/shell-audit shell-audit
 ./skills/agent-centre-discord agent-centre-discord

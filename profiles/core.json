@@ -12,6 +12,7 @@
     "blast-radius",
     "deslop-code",
     "handoff",
-    "verification-skill"
+    "verification-skill",
+    "shell-audit"
   ]
 }

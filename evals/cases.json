@@ -84,6 +84,7 @@
     {"prompt": "Fix the coupon validation bug", "expected": ["systematic-debugging"], "cluster": "core"},
     {"prompt": "Recommend missing baseline lint and test checks for this new repo", "expected": ["project-quality-setup"], "cluster": "quality"},
     {"prompt": "Our CI checks pass even when nested packages fail lint — audit the checking gates", "expected": ["quality-gate-audit"], "cluster": "quality"},
+    {"prompt": "Audit my zsh and bash startup speed, check for POSIX alias crashes in agent logs, and gate interactive plugins to TTYs", "expected": ["shell-audit"], "cluster": "core"},
     {"prompt": "Audit this codebase for deadlock freedom, coyote time, hitstop, perceived latency, graceful degradation, and information scent", "expected": ["systems-feel-audit"], "cluster": "review"},
     {"prompt": "Enforce our documented rule that UI code must only import generated API clients", "expected": ["architecture-guardrails"], "cluster": "guardrails"},
     {"prompt": "Agents keep making the same wrong date-parsing mistake across PRs — stop this recurring failure", "expected": ["correct"], "cluster": "guardrails"},
