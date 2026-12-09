@@ -6,6 +6,7 @@ Selected skills managed with Vercel's skills CLI. CLI commands use version 1.7.0
 
 Selected skills from [emilkowalski/skills](https://github.com/emilkowalski/skills), including their supporting files:
 
+- [animate](.agents/skills/animate/SKILL.md): build an animation from scratch, deciding whether it should animate at all, then which properties, curve and duration
 - [animate-expo](.agents/skills/animate-expo/SKILL.md)
 - [animation-vocabulary](.agents/skills/animation-vocabulary/SKILL.md)
 - [break-ui](.agents/skills/break-ui/SKILL.md)
@@ -35,6 +36,36 @@ Ask the agent to "use security-audit to audit this codebase" for a full audit. S
 
 This is the single-repository starting point from Cloudflare's [Build your own vulnerability harness](https://blog.cloudflare.com/build-your-own-vulnerability-harness), with six phases in the current upstream version. Installing it does not configure the article's fleet orchestration, database, production triage, or automated fixing pipeline.
 
+From [cloudflare/skills](https://github.com/cloudflare/skills), the complete bundle (25 skills). The skills cross-reference each other, so the whole bundle is installed and the `cloudflare` profile selects all of it:
+
+- [cloudflare](.agents/skills/cloudflare/SKILL.md): discover and choose Cloudflare products for apps, APIs, AI agents, storage, networking, and security.
+- [cloudflare-app-bootstrap](.agents/skills/cloudflare-app-bootstrap/SKILL.md): get a Workers app to a working local request by connecting bindings, secrets, and initial data.
+- [cf-cli](.agents/skills/cf-cli/SKILL.md): Cloudflare's official `cf` CLI for the public API and Workers projects.
+- [wrangler](.agents/skills/wrangler/SKILL.md): run or troubleshoot Wrangler in projects that have a Wrangler configuration file.
+- [workers-best-practices](.agents/skills/workers-best-practices/SKILL.md): production practice for Workers code, bindings, and configuration.
+- [workers-development](.agents/skills/workers-development/SKILL.md): run, inspect, and debug Workers locally with `cf dev`, `wrangler dev`, or the Vite plugin.
+- [workers-profiling](.agents/skills/workers-profiling/SKILL.md): profile CPU and memory in deployed Workers and Durable Objects.
+- [frameworks-on-cloudflare](.agents/skills/frameworks-on-cloudflare/SKILL.md): build, migrate, and deploy web-framework applications on Workers.
+- [nextjs-on-cloudflare](.agents/skills/nextjs-on-cloudflare/SKILL.md): build, migrate, and deploy Next.js apps on Workers with vinext.
+- [agents-sdk](.agents/skills/agents-sdk/SKILL.md): build, debug, or review Agents SDK applications.
+- [durable-objects](.agents/skills/durable-objects/SKILL.md): build, debug, or review Durable Objects code for persistent state and coordination.
+- [gateway-workers](.agents/skills/gateway-workers/SKILL.md): Workers invoked by the Forward action in Gateway HTTP policies.
+- [programmable-flow-protection](.agents/skills/programmable-flow-protection/SKILL.md): write, verify, and deploy eBPF programs for Magic Transit.
+- [flagship](.agents/skills/flagship/SKILL.md): Flagship feature flags from Workers, OpenFeature SDKs, the evaluation API, or Wrangler.
+- [artifacts](.agents/skills/artifacts/SKILL.md): Git-compatible versioned storage from Workers, the REST API, or Git clients.
+- [sandbox-stable](.agents/skills/sandbox-stable/SKILL.md): Sandbox apps on the stable `@cloudflare/sandbox` package.
+- [sandbox-next](.agents/skills/sandbox-next/SKILL.md): Sandbox apps on the `@cloudflare/sandbox@next` preview.
+- [sandbox-migrate-to-next](.agents/skills/sandbox-migrate-to-next/SKILL.md): migrate a Sandbox app from stable to the preview SDK.
+- [cloudflare-one](.agents/skills/cloudflare-one/SKILL.md): design, configure, troubleshoot, or review Zero Trust and SASE deployments.
+- [cloudflare-one-migrations](.agents/skills/cloudflare-one-migrations/SKILL.md): plan migrations from VPN, SWG, or SASE platforms to Cloudflare One.
+- [cloudflare-email-service](.agents/skills/cloudflare-email-service/SKILL.md): Email Sending and Email Routing integrations and their delivery configuration.
+- [turnstile-spin](.agents/skills/turnstile-spin/SKILL.md): set up, repair, or migrate to Turnstile, including server-side Siteverify.
+- [web-perf](.agents/skills/web-perf/SKILL.md): audit loading and interaction performance, Core Web Vitals, and Lighthouse scores.
+- [basin](.agents/skills/basin/SKILL.md): Basin Pipelines, Catalog, and SQL analytics workflows.
+- [k2](.agents/skills/k2/SKILL.md): K2 and K2 Streams durable logs.
+
+Refresh the bundle after an upstream change with `./setup.sh --profile cloudflare`.
+
 From [jakubkrehel/skills](https://github.com/jakubkrehel/skills):
 
 - [better-accessibility](.agents/skills/better-accessibility/SKILL.md): review and fix keyboard and focus behaviour, ARIA, accessible names, forms, screen-reader announcements, motion and zoom against WCAG 2.2.
@@ -46,11 +77,15 @@ From [jakubkrehel/skills](https://github.com/jakubkrehel/skills):
 - [better-ui](.agents/skills/better-ui/SKILL.md): polish surfaces and icons with exact values for nested border radius, optical alignment, shadows, image outlines and icon states.
 - [better-writing](.agents/skills/better-writing/SKILL.md): write and review interface copy, from labels and errors to empty states and confirmations, in the product's voice.
 
-Each skill hands neighbouring concerns to its siblings, and all eight are installed. `better-interface` also points to upstream `interface-review` for diff-scoped reviews, which is not installed here. `better-motion` replaces `animate` for web motion; upstream `animate-expo` and `mobile-native` still mention `animate`. All eight are in the `frontend` profile and `all`.
+Each skill hands neighbouring concerns to its siblings, and all eight are installed. `better-interface` also points to upstream `interface-review` for diff-scoped reviews, which is not installed here. `better-motion` replaces `animate` for web motion; upstream `animate-expo` and `mobile-native` still mention `animate`, so `animate` stays installed as an opt-in specialist. All eight are in the `frontend` profile and `all`.
 
 From [janestreet/agent_skills](https://github.com/janestreet/agent_skills):
 
 - [socratic-tutor](.agents/skills/socratic-tutor/SKILL.md): structured Socratic tutoring to mastery with diagnostic placement, a 0–5 ASCII skill map, one-question-at-a-time reasoning drills, spaced review, and a final assessment. Included in the `personal` profile and `all`.
+
+From [vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop):
+
+- [agent-desktop](.agents/skills/agent-desktop/SKILL.md): operate desktop applications on macOS, Windows, and Linux through native accessibility trees. Explicit use only; opt-in specialist (`./setup.sh --skill agent-desktop`).
 
 Our own skills:
 
@@ -121,6 +156,7 @@ Run the setup script from this directory (or invoke it by absolute path from any
 ```sh
 ./setup.sh                         # core profile
 ./setup.sh --profile frontend
+./setup.sh --profile cloudflare
 ./setup.sh --profile backend --profile research
 ./setup.sh --profile mobile --profile personal
 ./setup.sh --profile all             # complete manifest
@@ -129,9 +165,34 @@ Run the setup script from this directory (or invoke it by absolute path from any
 ./setup.sh --agent codex --agent claude-code
 ```
 
-The default profile is `core` (11 skills); the default clients are Codex, Claude Code, OpenCode, and Pi. Profiles select what is installed or updated. Existing extra skills remain discoverable until explicitly removed; profile selection does not uninstall skills. Installation requires Python 3, Node.js, npm/npx, Git, and network access. Use `--profile frontend`, `--profile backend`, `--profile mobile`, `--profile research`, or `--profile personal` to extend `core`; repeat `--profile` to combine profiles, or use `--profile all` for the full catalog. Four specialist skills (`statechart`, `emil-design-eng`, `teach`, `prune-tests`) sit intentionally in an opt-in tier installed via `--skill NAME` or `--profile all`. Add repository/skill pairs to `skills.txt` to expand the selection. Setup installs the latest upstream content and refreshes client links; it does not restore a historical snapshot from the lockfile. Repeated runs may replace upstream-managed files.
+The default profile is `core` (13 skills); the default clients are Codex, Claude Code, OpenCode, and Pi. Profiles select what is installed or updated. Existing extra skills remain discoverable until explicitly removed; profile selection does not uninstall skills. Installation requires Python 3, Node.js, npm/npx, Git, and network access. Use `--profile frontend`, `--profile cloudflare`, `--profile backend`, `--profile mobile`, `--profile research`, or `--profile personal` to extend `core`; repeat `--profile` to combine profiles, or use `--profile all` for the full catalog. Six specialist skills (`statechart`, `emil-design-eng`, `animate`, `teach`, `prune-tests`, `agent-desktop`) sit intentionally in an opt-in tier installed via `--skill NAME` or `--profile all`. Add repository/skill pairs to `skills.txt` to expand the selection. Setup installs the latest upstream content and refreshes client links; it does not restore a historical snapshot from the lockfile. Repeated runs may replace upstream-managed files.
 
 Maintain our own skills in `skills/<name>/` and add `./skills/<name> <name>` to `skills.txt`. Setup installs a discoverable copy and client links through the CLI. Edit the source under `skills/`, then rerun setup to refresh the installed copy.
+
+## Where skills live
+
+Each skill has exactly one canonical copy in `~/.agents/skills/`, tracked in
+`~/.agents/.skill-lock.json`. Codex and OpenCode read that directory through the
+installer; Claude Code gets relative symlinks in `~/.claude/skills/` (mirrored
+into profile config dirs by `sync-claude-profiles` when it is on `PATH`), and Pi
+gets relative symlinks in `~/.pi/agent/skills/`. `./setup.sh --local` writes the
+same layout inside this repository for testing.
+
+Never install a skill straight into a client skill directory. A real directory
+there is not deduplicated: Pi scans `~/.pi/agent/skills/` before
+`~/.agents/skills/`, reports `name "<skill>" collision`, and uses whichever copy
+it scanned first, which is usually the stale one. Pi only deduplicates by
+resolved file path, so a symlink to the canonical copy is silently skipped.
+If a collision appears, move the stale directory out of the client root and
+symlink it to `~/.agents/skills/<name>` instead, then rerun setup for that
+profile so every client agrees.
+
+Some installed skills belong to other tools: the forged CLI, Plannotator,
+Contextify, Rex, poo, herdr, and GNU Stow entries pointing into
+`~/vibe-engineering`. `external-skills.txt` lists them so doctor does not report
+them as unmanaged drift, while still reporting broken client links and warning
+when a declared entry has disappeared. A name may appear there or in
+`skills.txt`, never in both, because two owners would fight over its content.
 
 ## Updates
 
@@ -163,10 +224,11 @@ Use repeated `--skill NAME` flags to refresh specific manifest entries. Without 
 ## Profiles and doctor
 
 Profiles live in `profiles/*.json` and select names from `skills.txt`. `frontend`,
-`backend`, `mobile`, `research`, and `personal` inherit `core`; repeat `--profile`
-to combine them. `all` selects the complete manifest. Four specialist skills
-(`statechart`, `emil-design-eng`, `teach`, `prune-tests`) remain opt-in via
-`--skill NAME` or `--profile all`. Selection is validated before installation.
+`cloudflare`, `backend`, `mobile`, `research`, and `personal` inherit `core`;
+repeat `--profile` to combine them. `all` selects the complete manifest. Six
+specialist skills (`statechart`, `emil-design-eng`, `animate`, `teach`,
+`prune-tests`, `agent-desktop`) remain opt-in via `--skill NAME` or
+`--profile all`. Selection is validated before installation.
 Update runs respect the selected profile too.
 
 ```sh
@@ -182,7 +244,11 @@ read-only. It checks profile/manifest validity, YAML frontmatter syntax (includi
 multiline descriptions), invocation-policy parity (`disable-model-invocation` vs
 `agents/openai.yaml`), executable bits on bundled scripts, bundled Markdown links,
 local source/install drift, lockfile sources and hashes, client links, unmanaged
-global extras, and executable availability.
+global extras (minus the ones declared in `external-skills.txt`), and executable
+availability. Installed upstream copies may link to a sibling skill in the same
+install root because they are installed together; a missing sibling, or a link
+that leaves the root, is a warning. A link that leaves a maintained skill bundle
+is still an error.
 Global checks use `~/.agents/skills` and `~/.agents/.skill-lock.json`
 (or `$XDG_STATE_HOME/skills/.skill-lock.json` when configured). The pinned CLI
 omits global lock records for local-source installs; doctor compares those copies

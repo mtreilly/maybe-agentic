@@ -8,11 +8,13 @@ file; this document covers material that arrived without one.
 
 | Component | Location | License |
 | --- | --- | --- |
-| [emilkowalski/skills](https://github.com/emilkowalski/skills) | `.agents/skills/{animate-expo, animation-vocabulary, break-ui, emil-design-eng, find-animation-opportunities, improve-animations, mobile-native, prototype, review-animations, write-swift}` | MIT |
+| [emilkowalski/skills](https://github.com/emilkowalski/skills) | `.agents/skills/{animate, animate-expo, animation-vocabulary, break-ui, emil-design-eng, find-animation-opportunities, improve-animations, mobile-native, prototype, review-animations, write-swift}` | MIT |
 | [warpdotdev/common-skills](https://github.com/warpdotdev/common-skills) `skill-doctor` | `.agents/skills/skill-doctor/` | MIT |
 | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) `security-audit` | `.agents/skills/security-audit/` | MIT |
 | [jakubkrehel/skills](https://github.com/jakubkrehel/skills) | `.agents/skills/{better-accessibility, better-colors, better-interface, better-layout, better-motion, better-typography, better-ui, better-writing}` | MIT |
 | [janestreet/agent_skills](https://github.com/janestreet/agent_skills) `socratic-tutor` | `.agents/skills/socratic-tutor/` | MIT |
+| [cloudflare/skills](https://github.com/cloudflare/skills) | `.agents/skills/{agents-sdk, artifacts, basin, cf-cli, cloudflare, cloudflare-app-bootstrap, cloudflare-email-service, cloudflare-one, cloudflare-one-migrations, durable-objects, flagship, frameworks-on-cloudflare, gateway-workers, k2, nextjs-on-cloudflare, programmable-flow-protection, sandbox-migrate-to-next, sandbox-next, sandbox-stable, turnstile-spin, web-perf, workers-best-practices, workers-development, workers-profiling, wrangler}` | Apache-2.0 |
+| [vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop) `agent-desktop` | `.agents/skills/agent-desktop/` | Apache-2.0 |
 | [@pierre/diffs](https://www.npmjs.com/package/@pierre/diffs) 1.5.2 (bundled build) | `.agents/skills/skill-doctor/assets/pierre-diffs.js` | Apache-2.0 |
 | Dependencies declared by `@pierre/diffs`: Shiki, vscode-oniguruma, lru_map, hast-util-to-html, diff, @pierre/theme | same bundle | MIT / BSD-3-Clause / Apache-2.0 |
 
@@ -111,6 +113,32 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+---
+
+## cloudflare/skills
+
+Source: https://github.com/cloudflare/skills
+
+Copyright (c) 2025-2026 Cloudflare, Inc.
+
+Licensed under the Apache License, Version 2.0. The full licence text is
+reproduced in the [@pierre/diffs and @pierre/theme](#pierrediffs-and-pierretheme-apache-20)
+section below. Upstream ships no `NOTICE` file, and the vendored skill
+folders contain no `LICENSE` file of their own.
+
+---
+
+## vercel-labs/agent-desktop
+
+Source: https://github.com/vercel-labs/agent-desktop
+
+Copyright (c) 2025-2026 Vercel, Inc.
+
+Licensed under the Apache License, Version 2.0. The full licence text is
+reproduced in the [@pierre/diffs and @pierre/theme](#pierrediffs-and-pierretheme-apache-20)
+section below. Upstream ships no `NOTICE` file, and the vendored skill folder
+contains no `LICENSE` file of its own.
 
 ---
 

@@ -1,0 +1,33 @@
+{
+  "description": "Core plus the complete Cloudflare platform skill bundle: product selection, Workers, storage, AI, networking, security, email, sandbox variants, and deployment tooling.",
+  "extends": [
+    "core"
+  ],
+  "skills": [
+    "cloudflare",
+    "cloudflare-app-bootstrap",
+    "cf-cli",
+    "wrangler",
+    "workers-best-practices",
+    "workers-development",
+    "workers-profiling",
+    "frameworks-on-cloudflare",
+    "nextjs-on-cloudflare",
+    "agents-sdk",
+    "durable-objects",
+    "gateway-workers",
+    "programmable-flow-protection",
+    "flagship",
+    "artifacts",
+    "sandbox-stable",
+    "sandbox-next",
+    "sandbox-migrate-to-next",
+    "cloudflare-one",
+    "cloudflare-one-migrations",
+    "cloudflare-email-service",
+    "turnstile-spin",
+    "web-perf",
+    "basin",
+    "k2"
+  ]
+}

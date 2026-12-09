@@ -6,10 +6,28 @@
       "sourceType": "local",
       "computedHash": "573e4057fc07ba18b703a29d91c0e1ceaea5cc80c3585b6d25aabefcfc6ac99f"
     },
+    "agent-desktop": {
+      "source": "vercel-labs/agent-desktop",
+      "sourceType": "github",
+      "skillPath": "skills/agent-desktop/SKILL.md",
+      "computedHash": "9ad052a7ac2802ac2b7947b4819a0057eaba6fc9a0760146391c2a86ea2d4414"
+    },
     "agents-md-eval": {
       "source": "./skills/agents-md-eval",
       "sourceType": "local",
       "computedHash": "0ff15bf5eceaa0d73ee795a0b845162abdd694c7c7b1576055dc62b1e235430c"
+    },
+    "agents-sdk": {
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "skillPath": "skills/agents-sdk/SKILL.md",
+      "computedHash": "4f3b54344061bc14003142ecb6f0fe5d353cc238516d9aa7554eabf0ac92b2a2"
+    },
+    "animate": {
+      "source": "emilkowalski/skills",
+      "sourceType": "github",
+      "skillPath": "skills/animate/SKILL.md",
+      "computedHash": "e0199f58d8defdebaf36a507165e4da0b6a45ee7f54c7c77376c87cd2c3df78a"
     },
     "animate-expo": {
       "source": "emilkowalski/skills",
@@ -33,6 +51,12 @@
       "sourceType": "local",
       "computedHash": "3f29c085e16fa2c86d84ebd27a0764468ee1a282c3f8406a87fec6282b28bf55"
     },
+    "artifacts": {
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "skillPath": "skills/artifacts/SKILL.md",
+      "computedHash": "917b52b8447cec6dd472ef6b05e8a8686de836ff52a653d87165d588a755e939"
+    },
     "automate-me": {
       "source": "./skills/automate-me",
       "sourceType": "local",
@@ -42,6 +66,12 @@
       "source": "./skills/backend-systems-audit",
       "sourceType": "local",
       "computedHash": "912486eb9acac06de230a923eb7e236e3fa16eccfe824e5deda3c78e10bd576c"
+    },
+    "basin": {
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "skillPath": "skills/basin/SKILL.md",
+      "computedHash": "e1bec20943d76c562d99cefb3990962c31edd8fd17e21bf5fceae3c1f1a67119"
     },
     "be-delusional": {
       "source": "./skills/be-delusional",
@@ -104,7 +134,7 @@
     "blast-radius": {
       "source": "./skills/blast-radius",
       "sourceType": "local",
-      "computedHash": "49de8cb0a02248c5cbac96dc23f9eee4f6db3954005063f610b2184f1f9336c1"
+      "computedHash": "777258383213e85c227a409ce1eaafb1301f535cc48b9fafb0d5b1aa58712abb"
     },
     "break-ui": {
       "source": "emilkowalski/skills",
@@ -112,10 +142,46 @@
       "skillPath": "skills/break-ui/SKILL.md",
       "computedHash": "60ada67662925f4df5e3c6ff41cac3ab241b66f8898100a5ffcd7ba7196cb868"
     },
+    "cf-cli": {
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cf-cli/SKILL.md",
+      "computedHash": "5814890eef67e07c14a75308b8f4c8ce085fb3a032a659731d7066ee7187a52b"
+    },
+    "cloudflare": {
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloudflare/SKILL.md",
+      "computedHash": "d860bd6cc3828b3ae88766d23fd8b551d5ce83eaa4de1bfcbca27ca938eca8d1"
+    },
+    "cloudflare-app-bootstrap": {
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloudflare-app-bootstrap/SKILL.md",
+      "computedHash": "38e694d4285c0220aebab2a90fa154da88de858020c050fa4f5c8209ad7d88b8"
+    },
+    "cloudflare-email-service": {
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloudflare-email-service/SKILL.md",
+      "computedHash": "10e5b262f1e43b2a221708b54d93adb95f335480d317735bc701f70fa23ce879"
+    },
+    "cloudflare-one": {
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloudflare-one/SKILL.md",
+      "computedHash": "64d636fda0a8711922c4bf7650a3fde098cefc4755983af583d5cea86b64152d"
+    },
+    "cloudflare-one-migrations": {
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloudflare-one-migrations/SKILL.md",
+      "computedHash": "dd6a2c8ff0314947d62eab234d5a74fdf3eb8a422ec616c5b65dc8af0bd3c295"
+    },
     "codebase-design": {
       "source": "./skills/codebase-design",
       "sourceType": "local",
-      "computedHash": "ed867c7edf18e290722b9e5f5445171a8f6a0330bd4fd280ccf1db3c1130f0fe"
+      "computedHash": "320dd15f01034e0ace31d5a8fbdabbdab28e17d721a35504658fb7765d103f48"
     },
     "colab-offload": {
       "source": "./skills/colab-offload",
@@ -140,12 +206,18 @@
     "deslop-code": {
       "source": "./skills/deslop-code",
       "sourceType": "local",
-      "computedHash": "ece603d293efeeb12d1b48f3bf7026afb3f0c0b5c8227905062ffd86809584c6"
+      "computedHash": "c08f504eb454ed6d7794efe99616a4b182f1cd6e9be14aedfab9d72fec508136"
     },
     "deslop-writing": {
       "source": "./skills/deslop-writing",
       "sourceType": "local",
       "computedHash": "3fa35fb8013a529e0e8a7d6c44d9955d7070b3a74c6ec6faff200c251364c7aa"
+    },
+    "durable-objects": {
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "skillPath": "skills/durable-objects/SKILL.md",
+      "computedHash": "55897720109876d5755ced452e069c5b6ef1010736642c937d5db49a6ddbf587"
     },
     "emil-design-eng": {
       "source": "emilkowalski/skills",
@@ -156,7 +228,7 @@
     "feature-planning": {
       "source": "./skills/feature-planning",
       "sourceType": "local",
-      "computedHash": "4a966d093abe05c19aca19dfe61a9a48b8c371af2cf9143d54b1577156baa7c0"
+      "computedHash": "8c90260141b455c021a9aaf532814950f3e2c993ee17c79303595a8671fcf604"
     },
     "find-animation-opportunities": {
       "source": "emilkowalski/skills",
@@ -169,15 +241,33 @@
       "sourceType": "local",
       "computedHash": "4e7cdc846c594102b6ea3488e6ef15a27309c6f49199755f96a96f258f6ef9ed"
     },
+    "flagship": {
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "skillPath": "skills/flagship/SKILL.md",
+      "computedHash": "43acd5c6abce649c622c213a920c3de04a038f1715743d5632b2f752d1aa33a0"
+    },
+    "frameworks-on-cloudflare": {
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "skillPath": "skills/frameworks-on-cloudflare/SKILL.md",
+      "computedHash": "209eb36b1822641c17e5cd90b3e86367c4b3ae375fec356700a0aabbd7d4dff5"
+    },
     "frontend-systems-audit": {
       "source": "./skills/frontend-systems-audit",
       "sourceType": "local",
       "computedHash": "552f859feb34d6fcf7c1375f726319dc97107bc201c83e5c69c2eb2360141cdd"
     },
+    "gateway-workers": {
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "skillPath": "skills/gateway-workers/SKILL.md",
+      "computedHash": "02646524e8b92c142519f743848014704eac093b688fc824caa43ee47e9d6f35"
+    },
     "handoff": {
       "source": "./skills/handoff",
       "sourceType": "local",
-      "computedHash": "e51db5324120e368db152cfa4947e5dd841c29921b73bec7c9d6ebc12bb9b545"
+      "computedHash": "41c0e56e60df759b4312ef1dca32f874a1a9d5540447f4264a31c78689a4ed7b"
     },
     "how": {
       "source": "./skills/how",
@@ -198,7 +288,13 @@
     "interrogate": {
       "source": "./skills/interrogate",
       "sourceType": "local",
-      "computedHash": "60b558ca4c22a9197b59c51d35347a77892bc8bc5841e0c1f03155f6d0b3acfe"
+      "computedHash": "6ce4b89f1dc63ecbe0a87de28b64048fb91448f7d297e58ae86811d02fe470b0"
+    },
+    "k2": {
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "skillPath": "skills/k2/SKILL.md",
+      "computedHash": "8cdfb3bdcb996732d4cd3e33587ed10f391d0d5dbd8f18bf6dec63d2a9f07b2e"
     },
     "mobile-native": {
       "source": "emilkowalski/skills",
@@ -206,15 +302,27 @@
       "skillPath": "skills/mobile-native/SKILL.md",
       "computedHash": "f221cea36642168df6d3d6d7f236237cbf1ae669138ff7df07775674223d49ad"
     },
+    "nextjs-on-cloudflare": {
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "skillPath": "skills/nextjs-on-cloudflare/SKILL.md",
+      "computedHash": "dafb5da977564e8832e0fbcecf734bcbedf9b0307ac0968c023ad619d800644e"
+    },
     "poteto-mode": {
       "source": "./skills/poteto-mode",
       "sourceType": "local",
       "computedHash": "ddce36e1d2a9eb8e9c925c9e478475a8359bc88d6111d4d26c86f76fbdc44328"
     },
+    "programmable-flow-protection": {
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "skillPath": "skills/programmable-flow-protection/SKILL.md",
+      "computedHash": "49481ddd835d7742222512bb9347bd085e8f67028e340c11bfdf90be95830cb2"
+    },
     "project-quality-setup": {
       "source": "./skills/project-quality-setup",
       "sourceType": "local",
-      "computedHash": "30979c2ce15a92932d0d671b61a6ba18bc2722af6d5e85893c388d227de49eaf"
+      "computedHash": "b9db7b5bdf1add384432d06b893888331ffc2dd5ec626910fb43404620cc8527"
     },
     "prototype": {
       "source": "emilkowalski/skills",
@@ -230,7 +338,7 @@
     "quality-gate-audit": {
       "source": "./skills/quality-gate-audit",
       "sourceType": "local",
-      "computedHash": "7db7bf998aff86ef9711c0ec9dfdcf2e94c5c8a9d50e95015e06a318e352fec6"
+      "computedHash": "1a0788ad3de42424673111aad636da0213401079314cb3d780b2f00d71bb42d8"
     },
     "reflect": {
       "source": "./skills/reflect",
@@ -247,6 +355,24 @@
       "sourceType": "github",
       "skillPath": "skills/review-animations/SKILL.md",
       "computedHash": "b4e5f0f4fe3e2743c85bf7354108f48a0b9d502cb20ef5c4a9c195da91f93736"
+    },
+    "sandbox-migrate-to-next": {
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "skillPath": "skills/sandbox-migrate-to-next/SKILL.md",
+      "computedHash": "dbcd276d2b8910ada02225989a8dd0827b10b30f15ae9b04578fde1bbdc5e0b0"
+    },
+    "sandbox-next": {
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "skillPath": "skills/sandbox-next/SKILL.md",
+      "computedHash": "46c8c71bf03a1d72dc0ef1a8c114e260443f01d1366f0dd456a1f07bd6f2f223"
+    },
+    "sandbox-stable": {
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "skillPath": "skills/sandbox-stable/SKILL.md",
+      "computedHash": "76d67ea721438ac02974dab55bb120fcfe40c8fdf928fb558627f03c01ca5dab"
     },
     "security-audit": {
       "source": "cloudflare/security-audit-skill",
@@ -284,7 +410,7 @@
     "systematic-debugging": {
       "source": "./skills/systematic-debugging",
       "sourceType": "local",
-      "computedHash": "49f2935a789f18ae0b290ebb0e052bfb925b147389c2b5c4e545d2f355305f86"
+      "computedHash": "e644aac51375b3aa04d3d109de927bdc66a3e8856e75998208507abeb57e703b"
     },
     "systems-feel-audit": {
       "source": "./skills/systems-feel-audit",
@@ -299,7 +425,13 @@
     "test-design": {
       "source": "./skills/test-design",
       "sourceType": "local",
-      "computedHash": "a20ac474a665890c5d117a9da6bc6dd9b8a87de7d4c5bc0c481643b096570b6b"
+      "computedHash": "cb84dc12f4eead18940638ab534eecb29ca3aaeb90c0b4c140f609738602a329"
+    },
+    "turnstile-spin": {
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "skillPath": "skills/turnstile-spin/SKILL.md",
+      "computedHash": "a56d89eaa1c6de560e101c486170fd77c9317b02158a1fc3c77d2f8cac479922"
     },
     "ui-performance": {
       "source": "./skills/ui-performance",
@@ -314,17 +446,47 @@
     "verification-skill": {
       "source": "./skills/verification-skill",
       "sourceType": "local",
-      "computedHash": "65a33e702a130565b1ff4df39fd32c141af8045a27d5b8b93b5be19f95c558a3"
+      "computedHash": "d4f111139edd46000dc5a30f64f1b6624e65a4e526423bf35cd99f92bdcf864d"
     },
     "wait-what": {
       "source": "./skills/wait-what",
       "sourceType": "local",
       "computedHash": "f41bf11ec931ba3c93aef84d892989227ebdcf148c28f38f2b1cf0ffa5ccea98"
     },
+    "web-perf": {
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "skillPath": "skills/web-perf/SKILL.md",
+      "computedHash": "fa0a7b78991034a3840eac6d5f07c72eacc73fd68898e0238fbb83b7b4d4d884"
+    },
     "why": {
       "source": "./skills/why",
       "sourceType": "local",
       "computedHash": "d5a666d1415b8528fabb945eaa375305da5bf1d1b656b2cb3d87f076b3f5a35e"
+    },
+    "workers-best-practices": {
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "skillPath": "skills/workers-best-practices/SKILL.md",
+      "computedHash": "afc1b560659bcbbf043741e04a865b99e7d5b094bf62573d6188a8b26de235ab"
+    },
+    "workers-development": {
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "skillPath": "skills/workers-development/SKILL.md",
+      "computedHash": "0d94d2a55e633cd0d47525178dc5e63660e1a20de73b065863e48ce84c9c5bf0"
+    },
+    "workers-profiling": {
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "skillPath": "skills/workers-profiling/SKILL.md",
+      "computedHash": "1b92c018275aaa2404565b7ec3819b7ae3424949991980b5ed1e01551f7f6cd7"
+    },
+    "wrangler": {
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "skillPath": "skills/wrangler/SKILL.md",
+      "computedHash": "6e431b3ca4d91547e3d1a224bfd5e725e54843cff3537aca48ea455a81bf7e88"
     },
     "write-swift": {
       "source": "emilkowalski/skills",
