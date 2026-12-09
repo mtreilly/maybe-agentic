@@ -1,4 +1,4 @@
-# Skills installed and updated by other tools.
+# Skills installed outside this repository, by another tool or by hand.
 #
 # This repository does not install, refresh, or own anything listed here. The
 # entries below only tell doctor that these skills are expected in the shared
@@ -38,3 +38,19 @@ rex
 # Contextify installs these with per-machine pairing state next to SKILL.md.
 live-recall
 self-hosted-setup
+
+# Installed directly into Pi's user skill directory in February 2026, before
+# this repository managed skills. They now live in the shared store so every
+# client sees one copy, and they stay outside skills.txt because nothing here
+# knows their upstream.
+anki-flashcards
+anki-manual
+anki-qa
+arc-tmux
+deps
+oxfmt
+oxlint
+security
+semgrep
+spellcheck
+typescript

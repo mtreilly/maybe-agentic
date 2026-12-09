@@ -189,10 +189,12 @@ profile so every client agrees.
 
 Some installed skills belong to other tools: the forged CLI, Plannotator,
 Contextify, Rex, poo, herdr, and GNU Stow entries pointing into
-`~/vibe-engineering`. `external-skills.txt` lists them so doctor does not report
-them as unmanaged drift, while still reporting broken client links and warning
-when a declared entry has disappeared. A name may appear there or in
-`skills.txt`, never in both, because two owners would fight over its content.
+`~/vibe-engineering`. A few more were installed by hand into Pi's user directory
+before this repository managed skills and now sit in the shared store too.
+`external-skills.txt` lists them all so doctor does not report them as unmanaged
+drift, while still reporting broken client links and warning when a declared
+entry has disappeared. A name may appear there or in `skills.txt`, never in
+both, because two owners would fight over its content.
 
 ## Updates
 
