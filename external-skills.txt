@@ -1,0 +1,40 @@
+# Skills installed and updated by other tools.
+#
+# This repository does not install, refresh, or own anything listed here. The
+# entries below only tell doctor that these skills are expected in the shared
+# ~/.agents/skills/ store and are not drift from skills.txt. Doctor still
+# reports broken client links for them, and warns when a declared entry is
+# missing from a global install (so this list does not go stale silently).
+#
+# One skill name per line; # starts a comment. A name may not also appear in
+# skills.txt, because two owners for one skill would fight over its content.
+# Unlike skills.txt, entries take no source: the owning tool decides where the
+# content comes from.
+
+# GNU Stow keeps these as symlinks into ~/vibe-engineering/stow/ai-tools.
+check-services
+extract-translations
+refactor-like
+
+# The forged CLI installs these with the capabilities each one advertises.
+forge-accounts
+forge-agent
+forge-compute
+forge-daemon
+forge-machines
+forge-qa
+forge-vpn
+
+# Application CLIs that ship their own skill bundle.
+herdr-gpui-browser
+plannotator
+plannotator-annotate
+plannotator-inbox
+plannotator-last
+plannotator-review
+poo
+rex
+
+# Contextify installs these with per-machine pairing state next to SKILL.md.
+live-recall
+self-hosted-setup

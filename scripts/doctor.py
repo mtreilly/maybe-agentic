@@ -9,24 +9,33 @@ import re
 import shutil
 from pathlib import Path
 from urllib.parse import unquote
-from catalog import ROOT, manifest, select
+from catalog import ROOT, external, manifest, select
 
 AGENTS = {'codex': '.agents', 'opencode': '.agents', 'claude-code': '.claude', 'pi': '.pi'}
 
 
 def parse_frontmatter(block):
-    """Parse flat YAML frontmatter including folded/literal multiline scalars."""
+    """Parse flat YAML frontmatter including folded/literal multiline scalars.
+
+    Nested block collections (a key with an empty value followed by indented
+    items or mappings) are accepted and skipped: doctor only reads flat keys,
+    and upstream skills use lists such as `requirements:` or `allowed-tools:`.
+    """
     fields = {}
     errors = []
     lines = block.splitlines()
     index = 0
+    current_key, current_empty = None, False
     while index < len(lines):
         line = lines[index]
         if not line.strip() or line.lstrip().startswith('#'):
             index += 1
             continue
-        if line[0] in ' \t':
-            errors.append(f'unexpected indentation in frontmatter: {line.strip()!r}')
+        nested_item = line[0] in ' \t' or (current_empty and re.match(r'^-\s', line))
+        if nested_item:
+            # A scalar cannot own nested content, so only an empty key may start a block.
+            if current_key is None or not current_empty:
+                errors.append(f'unexpected indentation in frontmatter: {line.strip()!r}')
             index += 1
             continue
         match = re.match(r'^([\w-]+):(?:[ \t]+(.*)|[ \t]*)$', line)
@@ -35,6 +44,7 @@ def parse_frontmatter(block):
             index += 1
             continue
         key, raw = match.group(1), (match.group(2) or '').strip()
+        current_key, current_empty = key, raw == ''
         if raw in ('>', '>-', '|', '|-'):
             collected = []
             index += 1
@@ -70,23 +80,37 @@ def is_executable_entrypoint(path):
     return head.startswith(b'#!')
 
 
-def skill_checks(directory, name, local_source=False):
+def split_issues(issues):
+    """Return (errors, warnings) from skill checks, which tag each message."""
+    return ([message for severity, message in issues if severity == 'error'],
+            [message for severity, message in issues if severity == 'warning'])
+
+
+def skill_checks(directory, name, local_source=False, bundle_root=None):
+    """Check one skill bundle; each issue carries its own severity.
+
+    A skill we maintain must be self-contained, so a link that leaves the bundle
+    is an error. An installed upstream copy may reference a sibling skill in the
+    same install root, because those are installed together; that is accepted,
+    and a sibling that is not installed is reported as a warning instead of
+    failing on upstream content we do not edit.
+    """
     issues = []
     file = directory / 'SKILL.md'
     if not file.is_file():
-        return [f'{name}: missing {file}']
+        return [('error', f'{name}: missing {file}')]
     text = file.read_text()
     header = re.match(r'\A---\r?\n(.*?)\r?\n---(?:\r?\n|$)', text, re.S)
     if not header:
-        return [f'{name}: SKILL.md requires YAML frontmatter']
+        return [('error', f'{name}: SKILL.md requires YAML frontmatter')]
     fields, fm_errors = parse_frontmatter(header.group(1))
     for error in fm_errors:
-        issues.append(f'{name}: {error}')
+        issues.append(('error', f'{name}: {error}'))
     if fields.get('name', '') != name:
-        issues.append(f'{name}: frontmatter name does not match directory')
+        issues.append(('error', f'{name}: frontmatter name does not match directory'))
     description = fields.get('description', '').strip()
     if not description:
-        issues.append(f'{name}: missing description')
+        issues.append(('error', f'{name}: missing description'))
     # Check invocation-policy parity between SKILL.md and agents/openai.yaml on local sources.
     if local_source:
         disable_model = fields.get('disable-model-invocation', '').lower() == 'true'
@@ -96,25 +120,32 @@ def skill_checks(directory, name, local_source=False):
             openai_text = openai_yaml.read_text()
             openai_disables = bool(re.search(r'^\s*allow_implicit_invocation:\s*false\b', openai_text, re.M | re.I))
         if disable_model and not openai_disables:
-            issues.append(f'{name}: disable-model-invocation is true but agents/openai.yaml does not set allow_implicit_invocation: false')
+            issues.append(('error', f'{name}: disable-model-invocation is true but agents/openai.yaml does not set allow_implicit_invocation: false'))
         elif openai_disables and not disable_model:
-            issues.append(f'{name}: agents/openai.yaml sets allow_implicit_invocation: false but SKILL.md omits disable-model-invocation: true')
+            issues.append(('error', f'{name}: agents/openai.yaml sets allow_implicit_invocation: false but SKILL.md omits disable-model-invocation: true'))
         scripts_dir = directory / 'scripts'
         if scripts_dir.is_dir():
             for script in sorted(scripts_dir.iterdir()):
                 if script.is_file() and is_executable_entrypoint(script) and not os.access(script, os.X_OK):
-                    issues.append(f'{name}: script is not executable: scripts/{script.name}')
+                    issues.append(('error', f'{name}: script is not executable: scripts/{script.name}'))
     # Check local Markdown resource links, not prose/backticks or external URLs.
+    bundle = bundle_root.resolve() if bundle_root is not None else None
     for document in directory.rglob('*.md'):
         for target in re.findall(r'\]\((<[^>]+>|[^\s)]+)(?:\s+[^)]*)?\)', document.read_text()):
             target = unquote(target.strip('<>').split('#', 1)[0])
             if not target or target.startswith('/') or re.match(r'^[\w+.-]+:', target):
                 continue
             resource = (document.parent / target).resolve()
-            if not resource.is_relative_to(directory.resolve()):
-                issues.append(f'{name}: resource link leaves skill bundle: {target}')
-            elif not resource.exists():
-                issues.append(f'{name}: missing linked resource: {target}')
+            if resource.is_relative_to(directory.resolve()):
+                if not resource.exists():
+                    issues.append(('error', f'{name}: missing linked resource: {target}'))
+            elif local_source:
+                issues.append(('error', f'{name}: resource link leaves skill bundle: {target}'))
+            elif bundle is not None and resource.is_relative_to(bundle):
+                if not resource.exists():
+                    issues.append(('warning', f'{name}: cross-skill link target is not installed: {target}'))
+            else:
+                issues.append(('warning', f'{name}: resource link leaves the install root: {target}'))
     return issues
 
 
@@ -203,6 +234,7 @@ def check(profiles, agents, scope):
     errors, warnings = [], []
     entries = manifest()
     selected = select(profiles)
+    declared_external = external()
     for profile in sorted((ROOT / 'profiles').glob('*.json')):
         select([profile.stem])
     canonical, lock_path, roots, candidate_roots, claude_mirror_root = paths(scope)
@@ -217,9 +249,15 @@ def check(profiles, agents, scope):
             errors.append(f'missing {scope} lockfile: {lock_path}')
     for name, source in entries.items():
         if source.startswith('./'):
-            errors.extend(skill_checks(ROOT / source, name, local_source=True))
+            source_errors, source_warnings = split_issues(skill_checks(ROOT / source, name, local_source=True))
+            errors.extend(source_errors)
+            warnings.extend(source_warnings)
     installed = {entry.name for entry in canonical.iterdir()} if canonical.is_dir() else set()
-    unmanaged = sorted(installed - set(entries))
+    external_installed = sorted(installed & declared_external)
+    unmanaged = sorted(installed - set(entries) - declared_external)
+    if scope == 'global':
+        for name in sorted(declared_external - installed):
+            warnings.append(f'{name}: declared external skill is not installed in global scope; install it with its owner or drop it from external-skills.txt')
     if scope == 'global' and unmanaged:
         preview = ', '.join(unmanaged[:5]) + (f' and {len(unmanaged) - 5} more' if len(unmanaged) > 5 else '')
         warnings.append(f'{len(unmanaged)} unmanaged installed skill(s) outside skills.txt may compete for routing: {preview}')
@@ -229,7 +267,9 @@ def check(profiles, agents, scope):
         if info['state'] != 'present':
             errors.append(f'{name}: broken canonical skill or unexpected file')
             continue
-        errors.extend(skill_checks(directory, name, local_source=False))
+        installed_errors, installed_warnings = split_issues(skill_checks(directory, name, local_source=False, bundle_root=canonical))
+        errors.extend(installed_errors)
+        warnings.extend(installed_warnings)
         if entries[name].startswith('./') and files(ROOT / entries[name]) != files(directory):
             errors.append(f'{name}: installed copy differs from maintained source; refresh {scope} setup')
     resolutions = {agent: {} for agent in agents}
@@ -286,6 +326,7 @@ def check(profiles, agents, scope):
             'claude_profile_mirror': str(claude_mirror_root) if claude_mirror_root else None,
             'profiles': profiles or ['core'], 'agents': agents, 'selected': list(selected),
             'extra_installed': sorted(installed - set(selected)), 'unmanaged_installed': unmanaged,
+            'external_declared': sorted(declared_external), 'external_installed': external_installed,
             'unlocked_local': [name for name, source in selected.items() if scope == 'global' and source.startswith('./') and name not in locked],
             'resolutions': resolutions, 'tools': tools, 'errors': errors, 'warnings': warnings,
             'limits': 'Reports filesystem resolution in the selected scope using installer 1.7.0 paths. Does not infer runtime precedence, project overrides during global checks, custom client skill paths, live client loading, full YAML semantics, upstream freshness, or skill behavior.'}
@@ -314,6 +355,8 @@ def main():
                 print(f"{kind[:-1].upper()}: {message}")
         if 'selected' in report:
             print(f"Selected: {len(report['selected'])}; extra installed: {len(report['extra_installed'])} (retained)")
+            if report.get('external_installed'):
+                print(f"External: {len(report['external_installed'])} installed by another owner (not managed here)")
             for agent, skills in report['resolutions'].items():
                 for name, resolution in skills.items():
                     print(f"SOURCE {agent}/{name}: {resolution['resolved_source'] or 'missing'}" + (' (competing sources)' if resolution['ambiguous'] else ''))

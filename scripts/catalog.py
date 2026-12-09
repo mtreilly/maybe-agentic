@@ -5,6 +5,11 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+NAME_CHARS = frozenset('abcdefghijklmnopqrstuvwxyz0123456789-')
+
+
+def valid_name(name):
+    return bool(name) and set(name) <= NAME_CHARS
 
 
 def manifest(root=ROOT):
@@ -17,7 +22,7 @@ def manifest(root=ROOT):
         if len(parts) != 2:
             raise ValueError(f'skills.txt:{number}: expected SOURCE SKILL')
         source, name = parts
-        if not name or any(c not in 'abcdefghijklmnopqrstuvwxyz0123456789-' for c in name):
+        if not valid_name(name):
             raise ValueError(f'skills.txt:{number}: invalid skill name {name!r}')
         if name in entries:
             raise ValueError(f'skills.txt:{number}: duplicate skill {name}')
@@ -31,6 +36,28 @@ def manifest(root=ROOT):
     return entries
 
 
+def external(root=ROOT):
+    """Skills installed by other tools; excluded from doctor's unmanaged warning."""
+    path = root / 'external-skills.txt'
+    if not path.is_file():
+        return set()
+    names = set()
+    for number, line in enumerate(path.read_text().splitlines(), 1):
+        name = line.strip()
+        if not name or name.startswith('#'):
+            continue
+        if not valid_name(name):
+            raise ValueError(f'external-skills.txt:{number}: invalid skill name {name!r}')
+        if name in names:
+            raise ValueError(f'external-skills.txt:{number}: duplicate skill {name}')
+        names.add(name)
+    declared = set(manifest(root))
+    overlap = names & declared
+    if overlap:
+        raise ValueError('external-skills.txt: also declared in skills.txt: ' + ', '.join(sorted(overlap)))
+    return names
+
+
 def select(profiles, root=ROOT):
     entries = manifest(root)
     selected = set()
@@ -40,7 +67,7 @@ def select(profiles, root=ROOT):
         if name == 'all':
             selected.update(entries)
             return
-        if not name or any(c not in 'abcdefghijklmnopqrstuvwxyz0123456789-' for c in name):
+        if not valid_name(name):
             raise ValueError(f'invalid profile name {name!r}')
         if name in chain:
             raise ValueError('profile inheritance cycle: ' + ' -> '.join([*chain, name]))

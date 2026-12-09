@@ -25,7 +25,7 @@ class ToolkitTests(unittest.TestCase):
     def toolkit(self):
         root = self.root / 'toolkit'
         root.mkdir()
-        for file in ['doctor.sh', 'setup.sh', 'skills.txt', 'skills-lock.json']:
+        for file in ['doctor.sh', 'setup.sh', 'skills.txt', 'skills-lock.json', 'external-skills.txt']:
             shutil.copy2(ROOT / file, root / file)
         for directory in ['scripts', 'profiles', 'skills', '.agents']:
             shutil.copytree(ROOT / directory, root / directory, ignore=shutil.ignore_patterns('__pycache__'))
@@ -38,6 +38,16 @@ class ToolkitTests(unittest.TestCase):
     def snapshot(self, root):
         return {str(file.relative_to(root)): ('link', os.readlink(file)) if file.is_symlink() else ('file', file.read_bytes())
                 for file in root.rglob('*') if file.is_symlink() or file.is_file()}
+
+    def launcher(self, root, home):
+        return f"""import runpy, sys
+from pathlib import Path
+from unittest.mock import patch
+sys.path.insert(0, {str(root / 'scripts')!r})
+sys.argv = [{str(root / 'scripts/doctor.py')!r}, *sys.argv[1:]]
+with patch('pathlib.Path.home', return_value=Path({str(home)!r})):
+    runpy.run_path({str(root / 'scripts/doctor.py')!r}, run_name='__main__')
+"""
 
     def test_doctor_read_only_and_detects_drift_links_and_resources(self):
         root = self.toolkit()
@@ -55,6 +65,81 @@ class ToolkitTests(unittest.TestCase):
         self.assertTrue(any('missing linked resource' in error for error in errors))
         self.assertTrue(any('differs' in error for error in errors))
         self.assertTrue(any('pi link' in error for error in errors))
+
+    def test_doctor_treats_declared_external_skills_as_owned_elsewhere(self):
+        root = self.toolkit()
+        external_file = root / 'external-skills.txt'
+        # Two owners for one skill would fight over its content, so doctor refuses it.
+        external_file.write_text('handoff\n')
+        overlap = self.command('bash', str(root / 'doctor.sh'), '--local', '--json')
+        self.assertEqual(overlap.returncode, 1)
+        self.assertTrue(any('also declared in skills.txt' in error for error in json.loads(overlap.stdout)['errors']))
+        external_file.write_text('Bad_Name\n')
+        invalid = self.command('bash', str(root / 'doctor.sh'), '--local', '--json')
+        self.assertEqual(invalid.returncode, 1)
+        self.assertTrue(any('invalid skill name' in error for error in json.loads(invalid.stdout)['errors']))
+        external_file.write_text('stray-skill\n')
+        local = self.command('bash', str(root / 'doctor.sh'), '--local', '--json')
+        self.assertEqual(local.returncode, 0, local.stdout + local.stderr)
+        # Local installs hold manifest copies only, so an absent external entry is not drift.
+        self.assertEqual(json.loads(local.stdout)['external_installed'], [])
+        external_file.write_text('# nothing declared yet\n')
+
+        home = self.root / 'user'
+        canonical = home / '.agents/skills'
+        canonical.parent.mkdir(parents=True)
+        shutil.copytree(root / '.agents/skills', canonical)
+        shutil.copy2(root / 'skills-lock.json', home / '.agents/.skill-lock.json')
+        for directory in [home / '.claude/skills', home / '.pi/agent/skills']:
+            directory.mkdir(parents=True)
+            for skill in canonical.iterdir():
+                (directory / skill.name).symlink_to(skill)
+        launcher = self.launcher(root, home)
+        stray = canonical / 'stray-skill'
+        stray.mkdir()
+        (stray / 'SKILL.md').write_text('---\nname: stray-skill\ndescription: Installed by another tool.\n---\nBody\n')
+        undeclared = self.command(sys.executable, '-B', '-c', launcher, '--global', '--json')
+        data = json.loads(undeclared.stdout)
+        self.assertEqual(undeclared.returncode, 0, undeclared.stdout)
+        self.assertTrue(any('unmanaged' in warning and 'stray-skill' in warning for warning in data['warnings']), data['warnings'])
+        external_file.write_text('stray-skill\n')
+        declared = self.command(sys.executable, '-B', '-c', launcher, '--global', '--json')
+        data = json.loads(declared.stdout)
+        self.assertFalse(any('unmanaged' in warning for warning in data['warnings']), data['warnings'])
+        self.assertEqual(data['external_installed'], ['stray-skill'])
+        shutil.rmtree(stray)
+        missing = self.command(sys.executable, '-B', '-c', launcher, '--global', '--json')
+        data = json.loads(missing.stdout)
+        self.assertEqual(missing.returncode, 0, missing.stdout)
+        self.assertTrue(any('declared external skill is not installed' in warning for warning in data['warnings']), data['warnings'])
+
+    def test_doctor_accepts_nested_frontmatter_and_sibling_skill_links(self):
+        root = self.toolkit()
+        source = root / 'skills/why/SKILL.md'
+        installed = root / '.agents/skills/why/SKILL.md'
+        nested = '\n'.join(['---', 'name: why', 'description: Why a decision was made.', 'requirements:', '  - why', '---', 'Body', ''])
+        source.write_text(nested)
+        installed.write_text(nested)
+        # A key with an empty value may open a block collection.
+        clean = self.command('bash', str(root / 'doctor.sh'), '--local', '--profile', 'core', '--json')
+        self.assertEqual(clean.returncode, 0, clean.stdout + clean.stderr)
+        self.assertFalse(any('indentation' in error for error in json.loads(clean.stdout)['errors']))
+        # A maintained skill stays self-contained.
+        source.write_text(nested + '\n[Sibling](../handoff/SKILL.md)\n')
+        strict = self.command('bash', str(root / 'doctor.sh'), '--local', '--profile', 'core', '--json')
+        self.assertTrue(any('leaves skill bundle' in error for error in json.loads(strict.stdout)['errors']))
+        source.write_text(nested)
+        # An installed copy may reference a sibling in the same install root.
+        installed.write_text(nested + '\n[Sibling](../handoff/SKILL.md)\n')
+        sibling = self.command('bash', str(root / 'doctor.sh'), '--local', '--profile', 'core', '--json')
+        errors = json.loads(sibling.stdout)['errors']
+        self.assertTrue(any('differs' in error for error in errors), errors)
+        self.assertFalse(any('leaves skill bundle' in error for error in errors), errors)
+        # A sibling that is not installed is a warning, not a failure.
+        installed.write_text(nested + '\n[Sibling](../missing-skill/SKILL.md)\n')
+        absent = self.command('bash', str(root / 'doctor.sh'), '--local', '--profile', 'core', '--json')
+        warnings = json.loads(absent.stdout)['warnings']
+        self.assertTrue(any('cross-skill link target is not installed' in warning for warning in warnings), warnings)
 
     def test_doctor_validates_frontmatter_policy_parity_scripts_and_lockfile(self):
         root = self.toolkit()
