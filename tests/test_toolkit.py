@@ -102,16 +102,31 @@ with patch('pathlib.Path.home', return_value=Path({str(home)!r})):
         data = json.loads(undeclared.stdout)
         self.assertEqual(undeclared.returncode, 0, undeclared.stdout)
         self.assertTrue(any('unmanaged' in warning and 'stray-skill' in warning for warning in data['warnings']), data['warnings'])
-        external_file.write_text('stray-skill\n')
+        # A machine-local declaration covers skills only this machine has.
+        local_file = root / 'external-skills.local.txt'
+        local_file.write_text('stray-skill\n')
         declared = self.command(sys.executable, '-B', '-c', launcher, '--global', '--json')
         data = json.loads(declared.stdout)
         self.assertFalse(any('unmanaged' in warning for warning in data['warnings']), data['warnings'])
         self.assertEqual(data['external_installed'], ['stray-skill'])
+        # A declared entry that is absent is not drift: other machines lack it too.
         shutil.rmtree(stray)
-        missing = self.command(sys.executable, '-B', '-c', launcher, '--global', '--json')
-        data = json.loads(missing.stdout)
-        self.assertEqual(missing.returncode, 0, missing.stdout)
-        self.assertTrue(any('declared external skill is not installed' in warning for warning in data['warnings']), data['warnings'])
+        absent = self.command(sys.executable, '-B', '-c', launcher, '--global', '--json')
+        data = json.loads(absent.stdout)
+        self.assertEqual(absent.returncode, 0, absent.stdout)
+        self.assertEqual(data['warnings'], [])
+        # Both files feed one namespace, so a name may not repeat across them.
+        external_file.write_text('stray-skill\n')
+        duplicate = self.command(sys.executable, '-B', '-c', launcher, '--global', '--json')
+        self.assertEqual(duplicate.returncode, 1)
+        errors = json.loads(duplicate.stdout)['errors']
+        self.assertTrue(any('duplicate skill stray-skill' in error for error in errors), errors)
+        # And a machine-local entry may not shadow the manifest either.
+        external_file.write_text('# nothing declared\n')
+        local_file.write_text('handoff\n')
+        shadowed = self.command(sys.executable, '-B', '-c', launcher, '--global', '--json')
+        self.assertEqual(shadowed.returncode, 1)
+        self.assertTrue(any('also declared in skills.txt' in error for error in json.loads(shadowed.stdout)['errors']))
 
     def test_doctor_accepts_nested_frontmatter_and_sibling_skill_links(self):
         root = self.toolkit()

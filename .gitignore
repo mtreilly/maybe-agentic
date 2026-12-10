@@ -2,3 +2,4 @@ __pycache__/
 *.pyc
 mcp/local.json
 *.maybe-agentic.bak
+external-skills.local.txt

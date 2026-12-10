@@ -255,9 +255,6 @@ def check(profiles, agents, scope):
     installed = {entry.name for entry in canonical.iterdir()} if canonical.is_dir() else set()
     external_installed = sorted(installed & declared_external)
     unmanaged = sorted(installed - set(entries) - declared_external)
-    if scope == 'global':
-        for name in sorted(declared_external - installed):
-            warnings.append(f'{name}: declared external skill is not installed in global scope; install it with its owner or drop it from external-skills.txt')
     if scope == 'global' and unmanaged:
         preview = ', '.join(unmanaged[:5]) + (f' and {len(unmanaged) - 5} more' if len(unmanaged) > 5 else '')
         warnings.append(f'{len(unmanaged)} unmanaged installed skill(s) outside skills.txt may compete for routing: {preview}')

@@ -37,22 +37,27 @@ def manifest(root=ROOT):
 
 
 def external(root=ROOT):
-    """Skills installed by other tools; excluded from doctor's unmanaged warning."""
-    path = root / 'external-skills.txt'
-    if not path.is_file():
-        return set()
+    """Skills installed outside this repository; excluded from doctor's unmanaged warning.
+
+    external-skills.txt is tracked and lists skills several machines may have.
+    external-skills.local.txt is gitignored and adds skills only this machine has,
+    because a shared declaration would warn on every machine that lacks them.
+    """
     names = set()
-    for number, line in enumerate(path.read_text().splitlines(), 1):
-        name = line.strip()
-        if not name or name.startswith('#'):
+    for filename in ('external-skills.txt', 'external-skills.local.txt'):
+        path = root / filename
+        if not path.is_file():
             continue
-        if not valid_name(name):
-            raise ValueError(f'external-skills.txt:{number}: invalid skill name {name!r}')
-        if name in names:
-            raise ValueError(f'external-skills.txt:{number}: duplicate skill {name}')
-        names.add(name)
-    declared = set(manifest(root))
-    overlap = names & declared
+        for number, line in enumerate(path.read_text().splitlines(), 1):
+            name = line.strip()
+            if not name or name.startswith('#'):
+                continue
+            if not valid_name(name):
+                raise ValueError(f'{filename}:{number}: invalid skill name {name!r}')
+            if name in names:
+                raise ValueError(f'{filename}:{number}: duplicate skill {name}')
+            names.add(name)
+    overlap = names & set(manifest(root))
     if overlap:
         raise ValueError('external-skills.txt: also declared in skills.txt: ' + ', '.join(sorted(overlap)))
     return names

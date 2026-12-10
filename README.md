@@ -192,9 +192,13 @@ Contextify, Rex, poo, herdr, and GNU Stow entries pointing into
 `~/vibe-engineering`. A few more were installed by hand into Pi's user directory
 before this repository managed skills and now sit in the shared store too.
 `external-skills.txt` lists them all so doctor does not report them as unmanaged
-drift, while still reporting broken client links and warning when a declared
-entry has disappeared. A name may appear there or in `skills.txt`, never in
-both, because two owners would fight over its content.
+drift, while still reporting broken client links. A name may appear there or in
+`skills.txt`, never in both, because two owners would fight over its content.
+
+Skills that exist on only one machine go in `external-skills.local.txt`, which
+is gitignored. Mixing them into the tracked file would make every other machine
+warn about a skill it will never have. Both files are merged for doctor, and
+names may not repeat across them.
 
 ## Updates
 
@@ -246,7 +250,8 @@ read-only. It checks profile/manifest validity, YAML frontmatter syntax (includi
 multiline descriptions), invocation-policy parity (`disable-model-invocation` vs
 `agents/openai.yaml`), executable bits on bundled scripts, bundled Markdown links,
 local source/install drift, lockfile sources and hashes, client links, unmanaged
-global extras (minus the ones declared in `external-skills.txt`), and executable
+global extras (minus the ones declared in `external-skills.txt` or
+`external-skills.local.txt`), and executable
 availability. Installed upstream copies may link to a sibling skill in the same
 install root because they are installed together; a missing sibling, or a link
 that leaves the root, is a warning. A link that leaves a maintained skill bundle
