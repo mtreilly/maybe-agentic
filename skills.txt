@@ -88,3 +88,4 @@ janestreet/agent_skills socratic-tutor
 ./skills/feature-planning feature-planning
 ./skills/shell-audit shell-audit
 ./skills/agent-centre-discord agent-centre-discord
+./skills/fourier-style-explainer fourier-style-explainer

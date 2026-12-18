@@ -247,6 +247,11 @@
       "skillPath": "skills/flagship/SKILL.md",
       "computedHash": "43acd5c6abce649c622c213a920c3de04a038f1715743d5632b2f752d1aa33a0"
     },
+    "fourier-style-explainer": {
+      "source": "./skills/fourier-style-explainer",
+      "sourceType": "local",
+      "computedHash": "1e75f74ae8e0f49f868f8e86cdf29d8033f319732e0530745f97024efd205a0b"
+    },
     "frameworks-on-cloudflare": {
       "source": "cloudflare/skills",
       "sourceType": "github",

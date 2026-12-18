@@ -103,6 +103,7 @@
     {"prompt": "Break this ambiguous multi-tenant export feature into a concrete implementation plan before coding", "expected": ["feature-planning"], "cluster": "planning"},
     {"prompt": "Review this single checkout screenshot for usability and accessibility issues", "expected": ["design-review"], "cluster": "frontend"},
     {"prompt": "Audit our React and TanStack frontend codebase for async fetch races, hydration mismatches, listener leaks, XSS sinks, and bundle waterfalls", "expected": ["frontend-systems-audit"], "cluster": "frontend"},
+    {"prompt": "Build up the intuition behind line integrals from scratch in the style of Who Is Fourier?", "expected": ["fourier-style-explainer"], "cluster": "personal"},
     {"prompt": "Save a handoff for a fresh session", "expected": ["handoff"], "explicit": true, "cluster": "explicit-only"},
     {"prompt": "Run a multi-model ablation to evaluate our AGENTS.md", "expected": ["agents-md-eval"], "explicit": true, "cluster": "explicit-only"},
     {"prompt": "Explain this function in one sentence", "expected": [], "cluster": "negative"},
