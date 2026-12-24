@@ -469,6 +469,11 @@
       "sourceType": "local",
       "computedHash": "d5a666d1415b8528fabb945eaa375305da5bf1d1b656b2cb3d87f076b3f5a35e"
     },
+    "wiretap": {
+      "source": "./skills/wiretap",
+      "sourceType": "local",
+      "computedHash": "06f1e5ada89856b131b3c6e470b27f7270a5853b2173b767914c8da57e19ea7f"
+    },
     "workers-best-practices": {
       "source": "cloudflare/skills",
       "sourceType": "github",

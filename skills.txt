@@ -89,3 +89,4 @@ janestreet/agent_skills socratic-tutor
 ./skills/shell-audit shell-audit
 ./skills/agent-centre-discord agent-centre-discord
 ./skills/fourier-style-explainer fourier-style-explainer
+./skills/wiretap wiretap
