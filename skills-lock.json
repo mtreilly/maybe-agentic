@@ -250,7 +250,7 @@
     "fourier-style-explainer": {
       "source": "./skills/fourier-style-explainer",
       "sourceType": "local",
-      "computedHash": "7cf4b0a45001ab9053183c8664dba80a412c29e9f34ebef2984c5e6c60570b86"
+      "computedHash": "50a2d371d254fea2c862c8f0b909698249bfa363a800500b1c5e44bc00c6ea47"
     },
     "frameworks-on-cloudflare": {
       "source": "cloudflare/skills",

@@ -1,6 +1,6 @@
 # How LEX learns and explains
 
-Researched in December 2026. A second reader checked the findings against their sources, and the corrected wording is used here. The full text of *Who Is Fourier?* was not read: the page-level evidence comes from the publisher's sample pages, contents lists, and photographs in reviews. Where something is our reading and not theirs, it says so.
+Researched in December 2026. A second reader checked the findings against their sources, and the corrected wording is used here. The full text of *Who Is Fourier?* was not read: the page-level evidence comes from the publisher's sample pages, contents lists, photographs in reviews, and public previews of the Korean editions. Those previews are quoted in our own translation, so don't present them as the English book's wording. Where something is our reading and not theirs, it says so.
 
 ## Who they are
 
@@ -31,6 +31,10 @@ The preface adds that the first draft of each chapter was written by the group m
 - **The same method again.** The cosine graph is built by hand from cut-out triangles, "exactly the same" way as sine [10].
 - **New form, old idea.** When radians arrive, the series is shown both ways: these "say exactly the same thing" [10].
 - **An analogy for one hard step.** Finding coefficients is compared with working out what is in a mixed vegetable juice [11]. The step that picks one wave out is called a filter [12]. The rest of the book stays with waves and voices.
+- **The first equation is made of words.** (a complicated wave) = (simple wave 1) + (simple wave 2) + … and a balloon insists that this is already a formula [20].
+- **The first fix fails too.** Three juices are described in words, and the words don't tell them apart. The ingredients are listed, and all three lists match. Millilitres settle it. Then the match is spelled out: vegetables are simple waves, juice is the complicated one [20, 21].
+- **Formulas exist because words vary.** Readers describe five vowel waves as "like a pencil" or "prickly". Everyone's words differ, so maths arrives as wording that works for everyone [20].
+- **One thing changes at a time.** Loud against soft, then high against low, then a plain list: louder is taller, higher is narrower [20].
 - **An idea is used long before its own chapter.** The cancelling behind orthogonality appears in chapter 2. The chapter on orthogonality starts on page 259 [13].
 - **Rest and recap.** Chapter 4 opens by allowing for "steep mountains, sheer cliffs, and the occasional pitfall", then restates one thing learned so far [14].
 - **Pages change with the job.** Some are balloons and white space. Others are ordinary prose.
@@ -40,6 +44,11 @@ From the other books:
 - **Quantum, before a long calculation:** remember "what you are actually trying to accomplish". One method is then run through four cases: free space, a box, a spring-like pull, the hydrogen atom [15].
 - **Quantum, on skipping:** cut calculations at random and "you'll lose sight of the meaning of the equations" [15].
 - **Quantum, an analogy and its limit:** a student offered "possibility" for "probability wave", and it unlocked the idea. The staff member who tells it adds that quanta have no will [16].
+- **Quantum, the whole story first:** a fast run through chapters 1 to 6, real equations included, comes before chapter 1. Readers are told to skim it. "From the whole to the parts" is stated there as the group's way of learning maths [22].
+- **Quantum, recaps:** they return to the opening question, then give each finding and the "But!" that followed. One recap ends on a contradiction instead of a comfort [23].
+- **Quantum, new ideas:** described as "like chocolate but not sweet", with the old theory's limits restated in the same passage [23].
+- **DNA, the breakthrough:** a lecture from the definition of the derivative lost everyone. Then a student who hated maths looked at the whole series and saw that it only says a complicated wave is a sum of simple ones [24].
+- **DNA, the danger of parts:** in a huge textbook they kept forgetting where something was happening, why it mattered and how it joined what came before [24].
 - **DNA:** the real chemical formula is shown, then redrawn as three simple shapes [18].
 
 ## What readers say
@@ -50,6 +59,7 @@ From the other books:
 
 ## Limits worth remembering
 
+- **They had a map.** The students' own account says a few core members read ahead or asked advisers, so the group knew where Fourier and quantum mechanics would end up [24]. Beginners did not find it all unaided.
 - **The language method is unproven.** We found no controlled study showing that Hippo's approach beats another. LEX funded the two brain-imaging papers it cites, and they did not test its method against an alternative. An independent ethnographer, Chad Nilep, reports beginner-level ability in many languages, low anxiety and long commitment [17].
 - **Repeating is not understanding.** Nilep saw two boys recite an English recording so fast that he did not at first recognise it as English [17]. Always add a new case.
 - **A picture can become a badge.** Members redrew LEX's own wave diagram with different and confused meanings [17].
@@ -76,3 +86,8 @@ From the other books:
 17. Nilep, dissertation: https://www.ilas.nagoya-u.ac.jp/~nilep/Nilep_Dissertation_formatted.pdf
 18. DNA sample page 56: https://web.archive.org/web/20100925041105/http://lexlrf.org/Our%20CDs%20&%20Books/images/web-dna-56.jpg
 19. Reader reviews: https://www.amazon.ca/dp/0964350408, https://www.amazon.co.uk/dp/0964350408, https://www.goodreads.com/en/book/show/706622 and https://bookmeter.com/books/457642
+20. Fourier, Korean edition preview, pages 15 to 30: https://www.yes24.com/Product/Viewer/Preview/102611428
+21. Fourier, older Korean edition preview: https://www.aladin.co.kr/shop/book/wletslookViewer.aspx?ISBN=8959791814
+22. Quantum, older Korean edition preview: https://www.aladin.co.kr/shop/book/wletslookViewer.aspx?ISBN=8959792519
+23. Quantum, revised Korean edition preview: https://www.aladin.co.kr/shop/book/wletslookViewer.aspx?ISBN=8959796484
+24. DNA, Korean edition preview, prologue: https://www.aladin.co.kr/shop/book/wletslookViewer.aspx?ISBN=8959796492
