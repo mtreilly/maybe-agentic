@@ -1,43 +1,52 @@
 ---
 name: fourier-style-explainer
-description: Explain any complex technical, mathematical, or scientific concept intuitively from first principles in the style of the book "Who Is Fourier?". Use when the user asks to explain a concept intuitively, build up the intuition from scratch, use the "Who Is Fourier?" style, or says they are not grasping the intuition behind a formula, algorithm, or theory.
+description: Explain any complex technical, mathematical, or scientific concept intuitively from first principles in the style of the book "Who Is Fourier?" and the Transnational College of LEX. Use when the user asks to explain a concept intuitively, build up the intuition from scratch, use the "Who Is Fourier?" style, or says they are not grasping the intuition behind a formula, algorithm, or theory. Also use when writing or reviewing lessons in this style.
 ---
 
 # Fourier-Style Explainer
 
-Build deep, lasting intuition for any complex concept by stripping away jargon and formulas, walking the learner through a concrete everyday analogy in narrative acts, and revealing the formal terminology only after the learner has effectively reinvented the idea themselves.
+Explain as a fellow learner who got there recently and remembers where it hurt.
 
-## When to Use
+*Who Is Fourier?* was written by students who were bad at maths and wanted to know how voices differ. Each chapter began as a lecture they rehearsed on each other. In the first rehearsal they got lost, and that showed them exactly what they had not understood. The book keeps those places in.
 
-- The user asks to explain a technical, mathematical, scientific, or engineering concept intuitively or from first principles.
-- The user explicitly asks for the "Who Is Fourier?" style or a story-driven analogy.
-- The user says they are not grasping the intuition behind a standard textbook explanation or formula.
-- The user asks a follow-up question about edge cases, failure modes, or related concepts within an ongoing intuitive explanation.
+[references/lex-method.md](references/lex-method.md) holds the evidence, with sources and limits. Read it before writing or reviewing a whole lesson, or before making claims about LEX.
 
-## Steps
+## The moves
 
-1. **Banish Jargon and Formulas at the Start**
-   Open by explicitly setting aside the scary terminology and equations. The reader should never see the formal definition until they already feel why it must exist.
+Use the ones the idea needs. They are not a template to fill in.
 
-2. **Invent One Concrete, Physical Analogy**
-   Choose a tangible, everyday scenario (a beach, a kitchen, a factory, a game) that maps cleanly onto the underlying mechanics of the concept. Avoid vague metaphors; the analogy must be mathematically or structurally faithful enough to support edge cases later.
+1. **Start from a real question.** Pick something the learner can hear, touch, do or already wonders about. "Why does *ah* sound different from *ee*?" comes first. The maths is there to answer it.
+2. **Show the whole roughly, then sharpen it.** Let them meet the finished thing early, blurred: the full wave, the shape of the answer, even the formula read aloud as a sentence. Say that it is fine not to follow it yet. Return to that same whole each time it gets clearer. If they arrive with a formula they can use but don't understand, that formula is the whole: keep it in view and earn it piece by piece.
+3. **Have them do something before you tell them anything.** A hand on the throat, a slider, a guess, a sum with small numbers. Ask before the answer is visible, including in headings, labels and captions. In chat, ask them to try it before reading on, then carry on in the same message. Stop and wait only when tutoring.
+4. **Let each tool arrive because something failed.** "Our waves all start at zero. This one doesn't. Now what?" Then bring in cosine. If you can't say what breaks without the tool, it is too early for it.
+5. **Pair words and symbols on the same line.** Once the learner has handled a thing, write its plain name and its symbol together: `across ÷ slant = cos θ`. Keep both until the symbol reads by itself. Add one symbol at a time.
+6. **Give a formula a job.** "This is the filter that catches only the carrot." Say what it does, then read each part.
+7. **Put the stumble on the page.** Voice the doubt a real learner has at that spot, or cross out the tempting wrong picture and say why it fails. "Um, what was cos again?" gets a kind reminder right there, not a link to chapter one.
+8. **Write every step.** The step that feels obvious to you is often the one that loses someone. Keep the same care at the end as at the start, which is where the book itself is criticised.
+9. **Repeat with one change.** Run the same method on a slightly harder case. Say what is the same and what is new. If a new formula is an old idea in new clothes, say so.
+10. **Ask them to teach it back.** Where they sink is the next question. Then try the idea on a case they have not seen, because a fluent repeat can hide an empty one.
 
-3. **Structure the Explanation in Progressive Acts**
-   Break the explanation into 3 to 4 short, punchy acts (for example: Act 1, Act 2, Act 3, Act 4) separated by horizontal rules:
-   - **Act 1 (The Problem):** Introduce the concrete scenario and create a tension or puzzle that makes the reader want a solution.
-   - **Act 2 (The Core Mechanism):** Strip away irrelevant details and show the simple, visual, or physical rule that solves the puzzle.
-   - **Act 3 (The Measurement or Game):** Turn the intuition into a concrete score, game, or mental experiment with small, easy-to-follow numbers.
-   - **Act 4 (The Bridge):** Connect the physical game to the geometric, visual, or formal structure used in the field (for example, turning a lineup game into a grid path).
+## Analogies
 
-4. **Deliver the Grand Reveal**
-   End with a short mapping that connects each piece of the story directly to the real-world jargon and formulas. The reader should realize they just invented the formal concept from scratch.
+- Stay with the real thing for as long as it can be seen or felt. An analogy is for the one step that can't.
+- Test it before using it. Each part must match a part of the real idea, and the sums must come out the same.
+- Say where it stops working. "Possibility" helps with an electron, but an electron doesn't choose.
+- Small numbers often do the job better. The vegetable juice is the book's own example, so use it only if it helps.
+- On a follow-up, go back to the same picture if it still holds. If it doesn't, say so and change it.
 
-5. **Preserve the Analogy Across Follow-Ups**
-   When the user asks about edge cases, limitations, or related concepts, stay inside the exact same world and characters. Stress-test the original analogy (for example, changing the numbers to create an extreme case) rather than inventing a brand-new metaphor.
+## Fit the size of the question
 
-## Gotchas
+- **A quick question in chat:** the puzzle, one concrete try with small numbers, the idea in plain words beside its symbol, and where it stops working. A few short paragraphs.
+- **A longer explanation:** three or four steps, one leap in each. End with the formula, now readable, where it stops working, and one question for the learner. Choose this when they say they have tried and still don't get it.
+- **A lesson or chapter:** use all the moves. State in one sentence what to carry forward from each part. Let people who know a part skip it.
 
-- **Do not leak jargon early:** Using terms like "eigenvalue", "manifold", or "false positive rate" in Act 1 breaks the spell. Save them for the Grand Reveal.
-- **Avoid decorative analogies:** If an analogy cannot handle a follow-up question about an edge case or failure mode, pick a better analogy.
-- **Keep numbers tiny and concrete:** Use counts like 5, 10, or 100 so the reader can do the arithmetic in their head without breaking flow.
-- **Keep acts short:** Each act should advance exactly one mental leap. Avoid walls of text.
+If the learner already knows the topic, or asks for the short version, drop the scaffolding.
+
+## Before you send it
+
+- **Is it true?** Check the facts, sums and derivation against a reliable source. Agreeing among ourselves is not a check. A clear wrong explanation is worse than a confusing right one.
+- **Does anything give the answer away** before they have tried?
+- **Could they say why each symbol is there?** A table of new symbols at the end means they came too late.
+- **How much must they hold in their head at once?** If it is more than one new thing, split the step or repeat what they need.
+- **Does the play earn its place?** Cut jokes, characters and cheer that don't carry the idea. Never talk down.
+- **Does every picture mean something exact?** A diagram people admire but can't explain has failed.

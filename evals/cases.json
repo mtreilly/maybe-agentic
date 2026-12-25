@@ -104,6 +104,7 @@
     {"prompt": "Review this single checkout screenshot for usability and accessibility issues", "expected": ["design-review"], "cluster": "frontend"},
     {"prompt": "Audit our React and TanStack frontend codebase for async fetch races, hydration mismatches, listener leaks, XSS sinks, and bundle waterfalls", "expected": ["frontend-systems-audit"], "cluster": "frontend"},
     {"prompt": "Build up the intuition behind line integrals from scratch in the style of Who Is Fourier?", "expected": ["fourier-style-explainer"], "cluster": "personal"},
+    {"prompt": "I can do the sums for eigenvectors but I don't get what they are. Can you build it up from scratch?", "expected": ["fourier-style-explainer"], "cluster": "personal"},
     {"prompt": "Check why my recent coding-agent runs had prompt-cache collapses and diff the last two sessions using Wiretap", "expected": ["wiretap"], "cluster": "personal"},
     {"prompt": "Save a handoff for a fresh session", "expected": ["handoff"], "explicit": true, "cluster": "explicit-only"},
     {"prompt": "Run a multi-model ablation to evaluate our AGENTS.md", "expected": ["agents-md-eval"], "explicit": true, "cluster": "explicit-only"},
