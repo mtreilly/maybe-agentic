@@ -90,3 +90,4 @@ janestreet/agent_skills socratic-tutor
 ./skills/agent-centre-discord agent-centre-discord
 ./skills/fourier-style-explainer fourier-style-explainer
 ./skills/wiretap wiretap
+./skills/shelf shelf

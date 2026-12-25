@@ -385,6 +385,11 @@
       "skillPath": "skills/security-audit/SKILL.md",
       "computedHash": "98b97aad2873b3b9a8e064007c25e7827b493ba27fda8bfbdb41dab586767973"
     },
+    "shelf": {
+      "source": "./skills/shelf",
+      "sourceType": "local",
+      "computedHash": "4facbe17903f032a9a21d2def36a8d5f3544a0e1c0a4c6f6740cf29962434156"
+    },
     "shell-audit": {
       "source": "./skills/shell-audit",
       "sourceType": "local",
