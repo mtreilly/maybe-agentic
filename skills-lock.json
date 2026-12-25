@@ -313,6 +313,11 @@
       "skillPath": "skills/nextjs-on-cloudflare/SKILL.md",
       "computedHash": "dafb5da977564e8832e0fbcecf734bcbedf9b0307ac0968c023ad619d800644e"
     },
+    "perfetto-trace": {
+      "source": "./skills/perfetto-trace",
+      "sourceType": "local",
+      "computedHash": "8164d635295f9a4811801e03bf1f65727d294750db1974b914b5dbe688cf193d"
+    },
     "poteto-mode": {
       "source": "./skills/poteto-mode",
       "sourceType": "local",

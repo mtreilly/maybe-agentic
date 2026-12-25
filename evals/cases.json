@@ -107,6 +107,7 @@
     {"prompt": "I can do the sums for eigenvectors but I don't get what they are. Can you build it up from scratch?", "expected": ["fourier-style-explainer"], "cluster": "personal"},
     {"prompt": "Check why my recent coding-agent runs had prompt-cache collapses and diff the last two sessions using Wiretap", "expected": ["wiretap"], "cluster": "personal"},
     {"prompt": "Read the screenshot I just copied to my clipboard and copy the extracted JSON back for me", "expected": ["shelf"], "cluster": "personal"},
+    {"prompt": "Query this Perfetto trace for frame hitches, wire flow gaps, and Rune UI slices overlapping slow Viewer frames", "expected": ["perfetto-trace"], "cluster": "personal"},
     {"prompt": "Save a handoff for a fresh session", "expected": ["handoff"], "explicit": true, "cluster": "explicit-only"},
     {"prompt": "Run a multi-model ablation to evaluate our AGENTS.md", "expected": ["agents-md-eval"], "explicit": true, "cluster": "explicit-only"},
     {"prompt": "Explain this function in one sentence", "expected": [], "cluster": "negative"},

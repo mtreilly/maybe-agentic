@@ -13,6 +13,7 @@
     "agent-centre-discord",
     "fourier-style-explainer",
     "wiretap",
-    "shelf"
+    "shelf",
+    "perfetto-trace"
   ]
 }

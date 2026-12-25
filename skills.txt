@@ -91,3 +91,4 @@ janestreet/agent_skills socratic-tutor
 ./skills/fourier-style-explainer fourier-style-explainer
 ./skills/wiretap wiretap
 ./skills/shelf shelf
+./skills/perfetto-trace perfetto-trace
