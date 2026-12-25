@@ -1,10 +1,10 @@
 # How LEX learns and explains
 
-Researched in December 2026. A second reader checked the findings against their sources, and the corrected wording is used here. The full text of *Who Is Fourier?* was not read: the page-level evidence comes from the publisher's sample pages, contents lists, photographs in reviews, and public previews of the Korean editions. Those previews are quoted in our own translation, so don't present them as the English book's wording. Where something is our reading and not theirs, it says so.
+Compiled December 2026 from publisher sample pages, contents lists, review photographs, and public Korean edition previews (not the full text of *Who Is Fourier?*). Korean preview quotes are translated directly and should not be cited as wording from the English edition.
 
 ## Who they are
 
-LEX is a language institute in Japan that runs the Hippo Family Clubs. It was founded by Yo Sakakibara. Its Transnational College (TCL) opened in 1984 to study language and people as a natural science. LEX's own page says it had no grades, teachers, textbooks or tests [1]. Experts did lecture and advise, so "no teachers" describes the relationship and not an absence of knowledge.
+LEX is a language institute in Japan that runs the Hippo Family Clubs. It was founded by Yo Sakakibara. Its Transnational College (TCL) opened in 1984 to study language and people as a natural science. LEX's own page says it had no grades, teachers, textbooks or tests [1]. Experts still lectured and advised; "no teachers" refers to the absence of formal hierarchy rather than outside expertise.
 
 Three books came out of it: *Who Is Fourier?*, *What Is Quantum Mechanics?* and *What Is DNA?*
 
@@ -17,7 +17,7 @@ Three books came out of it: *Who Is Fourier?*, *What Is Quantum Mechanics?* and 
 
 ## How the book was made
 
-A former staff member tells the story [7]. Students were admitted without an exam and were bad at maths. They needed Fourier analysis to study vowels. Taking turns to lecture from a calculus book collapsed within a few chapters. So they added two or three rehearsals before each lecture. In the first, the speaker "sinks", and then it is clear what they do not understand. Most people who are lost, he says, do not know what it is they don't know. The book is those lectures, written up by the students who gave them.
+A former staff member tells the story [7]. Students were admitted without an exam and had little maths background. They needed Fourier analysis to study vowels. Taking turns to lecture from a calculus book collapsed within a few chapters. So they added two or three rehearsals before each lecture. In the first, the speaker "sinks", and then it is clear what they do not understand. Most people who are lost, he says, do not know what it is they don't know. The book is those lectures, written up by the students who gave them.
 
 The preface adds that the first draft of each chapter was written by the group member with the least maths, and that the book is about how they learned as well as about Fourier [8].
 
@@ -63,7 +63,7 @@ From the other books:
 - **The language method is unproven.** We found no controlled study showing that Hippo's approach beats another. LEX funded the two brain-imaging papers it cites, and they did not test its method against an alternative. An independent ethnographer, Chad Nilep, reports beginner-level ability in many languages, low anxiety and long commitment [17].
 - **Repeating is not understanding.** Nilep saw two boys recite an English recording so fast that he did not at first recognise it as English [17]. Always add a new case.
 - **A picture can become a badge.** Members redrew LEX's own wave diagram with different and confused meanings [17].
-- **Enthusiasm is not a check.** According to Japanese Wikipedia, scholars rejected another book from the same circle, on reading ancient Japanese poems through Korean. Fourier analysis had a settled answer to test against. Our rule, not theirs: check against an outside source.
+- **External verification matters.** According to Japanese Wikipedia, scholars rejected another book from the same circle, on reading ancient Japanese poems through Korean. *Who Is Fourier?* benefited from covering maths with established answers to check against.
 
 ## Sources
 
