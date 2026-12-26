@@ -15,6 +15,9 @@ shelf back ID|query [--open] # source URL
 shelf where ID [--limit 50] # paste log
 cmd | shelf put --stdin --title log # or -
 shelf put "hi" --also text/html=@f.html # TYPE=VAL/@PATH
+shelf put "# note" --also-html-from-md # md -> public.html
+shelf put --handful ID1:log,ID2 --title bundle # immutable refs
+shelf mirror [DIR | --off] # latest.* mirror
 shelf copy ID [--as plain|html|raw] # no latest
 shelf undo-copy # if unchanged
 shelf trigger --source app --item ID # neutral event
