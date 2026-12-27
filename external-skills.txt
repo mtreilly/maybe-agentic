@@ -16,15 +16,6 @@ check-services
 extract-translations
 refactor-like
 
-# The forged CLI installs these with the capabilities each one advertises.
-forge-accounts
-forge-agent
-forge-compute
-forge-daemon
-forge-machines
-forge-qa
-forge-vpn
-
 # Application CLIs that ship their own skill bundle.
 herdr-gpui-browser
 plannotator
