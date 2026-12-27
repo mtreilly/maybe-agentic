@@ -1,6 +1,6 @@
 ---
 name: backend-systems-audit
-description: Audit backend servers and distributed services across architecture, data integrity, resilience, tenancy/security, and operability lenses (explicit state machines, dual-write/outbox, fencing tokens, idempotency, authn vs authz, PII/secret redaction, CNSA 2.0 crypto agility, control vs data plane, I/O vs compute bound, query batching, backpressure, static stability, observability, audit logs, schema versioning, feature flags, preemptive pluralization, workflow orchestration, and stack overlays for Effect-TS, Cloudflare/Durable Objects, Rust, and Go) using parallel surface-partitioned subagents, with an optional isolated-worktree fix phase. Use for comprehensive backend server audits; hand off schema rollouts to db-migrations, full vulnerability hunts to security-audit, live outages to incident-triage, and UX/CLI/web feel to systems-feel-audit.
+description: Audit backend services for data integrity, state machines, resilience, tenancy/security, and operability via surface-partitioned subagents, with optional worktree fixes. Hand off rollouts to db-migrations and outages to incident-triage.
 ---
 
 # Backend Systems Audit
@@ -76,4 +76,4 @@ When the user asks to fix findings:
    - Verify zero file overlaps across branches before integrating.
    - Cherry-pick or merge cleanly onto the target branch.
    - Apply cross-slice adjustments and run centralized codegen/schema bless once.
-   - Run the repository's unified verification suite through normal hooks. Do not push unless explicitly requested.
+   - Run the repository's unified verification suite through normal hooks. Follow the workspace Git policy.

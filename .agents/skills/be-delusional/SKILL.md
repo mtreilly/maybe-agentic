@@ -1,14 +1,9 @@
 ---
 name: be-delusional
 description: >-
-  Take any task or improvement idea and push the target by an order of
-  magnitude—turning tame, incremental prompts into aggressive, concrete,
-  verifiable asks in the spirit of Lauren Tan's (@poteto) "your prompts should
-  feel a little delusional." Explicitly invoked; names the modest ceiling baked
-  into the request, escalates the target by 10x–100x (or to radical
-  subtraction, total systematization, or exhaustive proof) paired with an
-  executable invariant, an objective proof bar, and an honest floor/kill
-  criterion, then rewrites the prompt and stops for approval.
+  Explicitly invoked: escalate any task or idea by 10x-100x with an executable
+  invariant, proof bar, honest floor, and kill criterion, inspired by Lauren
+  Tan's (@poteto) delusional prompting. Rewrites the prompt and stops.
 disable-model-invocation: true
 ---
 

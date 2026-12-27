@@ -65,7 +65,7 @@
     "backend-systems-audit": {
       "source": "./skills/backend-systems-audit",
       "sourceType": "local",
-      "computedHash": "912486eb9acac06de230a923eb7e236e3fa16eccfe824e5deda3c78e10bd576c"
+      "computedHash": "ee89efef91f3f7e74e82917d8f30cbbcf9f2fe01c1c2e47e21623db54a11494e"
     },
     "basin": {
       "source": "cloudflare/skills",
@@ -76,7 +76,7 @@
     "be-delusional": {
       "source": "./skills/be-delusional",
       "sourceType": "local",
-      "computedHash": "8137e6c343bcf66be0cebe41405fdcad177d99dec323c2a50e2fb5d9b6200386"
+      "computedHash": "5bdf68cd3e0f3a2113cc3ad6045b8da07a865e51232a66f776445a1ebfa73f96"
     },
     "benchmark-checklist": {
       "source": "./skills/benchmark-checklist",
@@ -261,7 +261,7 @@
     "frontend-systems-audit": {
       "source": "./skills/frontend-systems-audit",
       "sourceType": "local",
-      "computedHash": "552f859feb34d6fcf7c1375f726319dc97107bc201c83e5c69c2eb2360141cdd"
+      "computedHash": "6078d9b5b478f496390ff8781827f1e614e8221928de7f32946ae02f6b007a2d"
     },
     "gateway-workers": {
       "source": "cloudflare/skills",
@@ -393,12 +393,12 @@
     "shelf": {
       "source": "./skills/shelf",
       "sourceType": "local",
-      "computedHash": "4facbe17903f032a9a21d2def36a8d5f3544a0e1c0a4c6f6740cf29962434156"
+      "computedHash": "7942739faa53b98a4ab988a12d90a52040153aa129233e7bfef00f2f946b719f"
     },
     "shell-audit": {
       "source": "./skills/shell-audit",
       "sourceType": "local",
-      "computedHash": "a679f41f5fc1b5f1c4a34301d39dfb242ceeb126d9824091a4cb9014ec3b1b12"
+      "computedHash": "f27a1b125e5b61b19da802698c1448e1db328d3bfbebe52fd8d918b1044b1ad6"
     },
     "show-me-your-work": {
       "source": "./skills/show-me-your-work",
@@ -430,7 +430,7 @@
     "systems-feel-audit": {
       "source": "./skills/systems-feel-audit",
       "sourceType": "local",
-      "computedHash": "423fb923e898513d7f62aeaad7c8f615a1fe6798823ed11b93278a44dbdb3565"
+      "computedHash": "617c0f18a3b8028badd027637c54e900ce5bc0e7061dabef9e2079c45673948c"
     },
     "teach": {
       "source": "./skills/teach",
