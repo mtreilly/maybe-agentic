@@ -75,4 +75,4 @@ When the user asks to fix findings:
 3. **Centralized integration by the coordinator:**
    - Verify zero file overlaps across branches before integrating.
    - Cherry-pick or merge cleanly onto the target branch.
-   - Run centralized codegen/route-gen/typecheck once and run the repository's unified verification suite through normal hooks. Do not push unless explicitly requested.
+   - Run centralized codegen/route-gen/typecheck once and run the repository's unified verification suite through normal hooks. Follow the workspace Git policy.

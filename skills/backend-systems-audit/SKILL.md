@@ -76,4 +76,4 @@ When the user asks to fix findings:
    - Verify zero file overlaps across branches before integrating.
    - Cherry-pick or merge cleanly onto the target branch.
    - Apply cross-slice adjustments and run centralized codegen/schema bless once.
-   - Run the repository's unified verification suite through normal hooks. Do not push unless explicitly requested.
+   - Run the repository's unified verification suite through normal hooks. Follow the workspace Git policy.

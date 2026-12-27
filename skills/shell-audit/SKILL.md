@@ -197,4 +197,4 @@ Follow these implementation details when editing:
    - Human TTY still loads prompt, `zoxide`, completions (`$_comps[...]`), history settings, and syntax highlighting.
    - If a framework was removed, grep all rc files to confirm zero active references remain before telling the user it is safe to delete its directory.
 4. **Report a before/after table** with median timings and alias/snapshot reductions.
-5. **If committing to a dotfiles repo**: inspect `git diff` for any pre-existing secret lines (API keys, tokens) and exclude them from the commit. Never push without explicit approval.
+5. **If committing to a dotfiles repo**: inspect `git diff` for any pre-existing secret lines (API keys, tokens) and exclude them from the commit. Follow the workspace Git policy.

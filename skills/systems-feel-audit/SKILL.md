@@ -70,4 +70,4 @@ When the user asks to fix findings:
    - Verify zero file overlaps across branches before integrating.
    - Cherry-pick or merge branches cleanly onto the target branch.
    - Apply any cross-slice integration adjustments and run centralized codegen (schema bless, skill generation, lockfiles) once.
-   - Run the repository's unified verification/smoke tier and commit integration fixes through normal hooks. Do not push unless the user explicitly asks.
+   - Run the repository's unified verification/smoke tier and commit integration fixes through normal hooks. Follow the workspace Git policy.
