@@ -6,16 +6,13 @@ Selected skills managed with Vercel's skills CLI. CLI commands use version 1.7.0
 
 Selected skills from [emilkowalski/skills](https://github.com/emilkowalski/skills), including their supporting files:
 
-- [animate](.agents/skills/animate/SKILL.md): build an animation from scratch, deciding whether it should animate at all, then which properties, curve and duration
 - [animate-expo](.agents/skills/animate-expo/SKILL.md)
 - [animation-vocabulary](.agents/skills/animation-vocabulary/SKILL.md)
 - [break-ui](.agents/skills/break-ui/SKILL.md)
 - [emil-design-eng](.agents/skills/emil-design-eng/SKILL.md)
-- [find-animation-opportunities](.agents/skills/find-animation-opportunities/SKILL.md)
 - [improve-animations](.agents/skills/improve-animations/SKILL.md)
 - [mobile-native](.agents/skills/mobile-native/SKILL.md)
 - [prototype](.agents/skills/prototype/SKILL.md)
-- [review-animations](.agents/skills/review-animations/SKILL.md)
 - [write-swift](.agents/skills/write-swift/SKILL.md)
 
 From [warpdotdev/common-skills](https://github.com/warpdotdev/common-skills):
@@ -77,7 +74,7 @@ From [jakubkrehel/skills](https://github.com/jakubkrehel/skills):
 - [better-ui](.agents/skills/better-ui/SKILL.md): polish surfaces and icons with exact values for nested border radius, optical alignment, shadows, image outlines and icon states.
 - [better-writing](.agents/skills/better-writing/SKILL.md): write and review interface copy, from labels and errors to empty states and confirmations, in the product's voice.
 
-Each skill hands neighbouring concerns to its siblings, and all eight are installed. `better-interface` also points to upstream `interface-review` for diff-scoped reviews, which is not installed here. `better-motion` replaces `animate` for web motion; upstream `animate-expo` and `mobile-native` still mention `animate`, so `animate` stays installed as an opt-in specialist. All eight are in the `frontend` profile and `all`.
+Each skill hands neighbouring concerns to its siblings, and all eight are installed. `better-interface` also points to upstream `interface-review` for diff-scoped reviews, which is not installed here. `better-motion` replaces the retired upstream `animate` skill for web motion. All eight are in the `frontend` profile and `all`.
 
 From [janestreet/agent_skills](https://github.com/janestreet/agent_skills):
 
@@ -170,7 +167,7 @@ Run the setup script from this directory (or invoke it by absolute path from any
 ./setup.sh --agent codex --agent claude-code
 ```
 
-The default profile is `core` (13 skills); the default clients are Codex, Claude Code, OpenCode, and Pi. Profiles select what is installed or updated. Existing extra skills remain discoverable until explicitly removed; profile selection does not uninstall skills. Installation requires Python 3, Node.js, npm/npx, Git, and network access. Use `--profile frontend`, `--profile cloudflare`, `--profile backend`, `--profile mobile`, `--profile research`, or `--profile personal` to extend `core`; repeat `--profile` to combine profiles, or use `--profile all` for the full catalog. Six specialist skills (`statechart`, `emil-design-eng`, `animate`, `teach`, `prune-tests`, `agent-desktop`) sit intentionally in an opt-in tier installed via `--skill NAME` or `--profile all`. Add repository/skill pairs to `skills.txt` to expand the selection. Setup installs the latest upstream content and refreshes client links; it does not restore a historical snapshot from the lockfile. Repeated runs may replace upstream-managed files.
+The default profile is `core` (14 skills); the default clients are Codex, Claude Code, OpenCode, and Pi. Profiles select what is installed or updated. Existing extra skills remain discoverable until explicitly removed; profile selection does not uninstall skills. Installation requires Python 3, Node.js, npm/npx, Git, and network access. Use `--profile frontend`, `--profile cloudflare`, `--profile backend`, `--profile mobile`, `--profile research`, or `--profile personal` to extend `core`; repeat `--profile` to combine profiles, or use `--profile all` for the full catalog. Five specialist skills (`statechart`, `emil-design-eng`, `teach`, `prune-tests`, `agent-desktop`) sit intentionally in an opt-in tier installed via `--skill NAME` or `--profile all`. Add repository/skill pairs to `skills.txt` to expand the selection. Setup installs the latest upstream content and refreshes client links; it does not restore a historical snapshot from the lockfile. Repeated runs may replace upstream-managed files.
 
 Maintain our own skills in `skills/<name>/` and add `./skills/<name> <name>` to `skills.txt`. Setup installs a discoverable copy and client links through the CLI. Edit the source under `skills/`, then rerun setup to refresh the installed copy.
 
@@ -236,8 +233,8 @@ Use repeated `--skill NAME` flags to refresh specific manifest entries. Without 
 
 Profiles live in `profiles/*.json` and select names from `skills.txt`. `frontend`,
 `cloudflare`, `backend`, `mobile`, `research`, and `personal` inherit `core`;
-repeat `--profile` to combine them. `all` selects the complete manifest. Six
-specialist skills (`statechart`, `emil-design-eng`, `animate`, `teach`,
+repeat `--profile` to combine them. `all` selects the complete manifest. Five
+specialist skills (`statechart`, `emil-design-eng`, `teach`,
 `prune-tests`, `agent-desktop`) remain opt-in via `--skill NAME` or
 `--profile all`. Selection is validated before installation.
 Update runs respect the selected profile too.
