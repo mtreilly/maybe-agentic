@@ -136,6 +136,11 @@
       "sourceType": "local",
       "computedHash": "777258383213e85c227a409ce1eaafb1301f535cc48b9fafb0d5b1aa58712abb"
     },
+    "blood-engineering": {
+      "source": "./skills/blood-engineering",
+      "sourceType": "local",
+      "computedHash": "5842592ad1f0ff1936d0f7222119d9e86fdd8da2540a234da59219d96c58c64f"
+    },
     "break-ui": {
       "source": "emilkowalski/skills",
       "sourceType": "github",
