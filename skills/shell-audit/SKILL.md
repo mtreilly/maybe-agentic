@@ -1,6 +1,6 @@
 ---
 name: shell-audit
-description: Audit and speed up a user's shell configuration (zsh and bash) for both coding agents and human terminals. Benchmarks startup across agent, TTY, and time-to-first-prompt modes, profiles slow init blocks, checks agent logs and shell history for POSIX alias crashes and unused frameworks, recommends evidence-backed fixes, and applies TTY-gated improvements with before/after verification. Use when asked to audit, benchmark, clean up, or speed up zsh/bash startup or fix agent shell friction.
+description: Audit and speed up zsh/bash configs for coding agents and human terminals by benchmarking startup, profiling init blocks, checking alias crashes, and applying TTY-gated fixes with before/after verification.
 ---
 
 # Shell Audit & Optimization

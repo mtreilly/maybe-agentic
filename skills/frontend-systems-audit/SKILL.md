@@ -1,6 +1,6 @@
 ---
 name: frontend-systems-audit
-description: Audit frontend applications across engineering architecture, state/async correctness, browser runtime, client security, and resilience lenses (race conditions and AbortController, URL-as-state, server vs client state, derived vs effect state, explicit UI state machines, optimistic rollback and form durability, render/network waterfalls, bundle splitting, INP/main-thread work, hydration/CLS, memory and listener leaks, realtime/offline resilience, XSS/sinks, token/storage hygiene, postMessage/origin/CSP, focus/portal architecture, error boundaries, i18n/RTL, design-system tokens, client observability, plus optional React/Next.js/TanStack, Tailwind/CSS, Vanilla/HTMX, and Electron/Tauri/WebView overlays) using parallel surface-partitioned subagents, with an optional isolated-worktree fix phase. Use for codebase-wide frontend engineering audits; hand off visual/copy/layout craft to design-review and better-*, animation profiling to ui-performance, interactive QA breakage to break-ui, and cross-stack feel/backend concurrency to systems-feel-audit.
+description: Audit frontend apps for state/async races, render waterfalls, client security, leaks, a11y, and resilience via surface-partitioned subagents, with optional worktree fixes. Hand off visual craft to design-review and better-*.
 ---
 
 # Frontend Systems Audit

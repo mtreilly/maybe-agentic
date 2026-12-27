@@ -1,6 +1,6 @@
 ---
 name: systems-feel-audit
-description: Audit a codebase across systems reliability and interaction-feel lenses (deadlock freedom, coyote time, hitstop, impact frame, perceived latency, optimistic UI, graceful degradation, progressive disclosure, information scent, silent state coercion, input buffering, idempotency, and cancelability) using parallel surface-partitioned subagents, then optionally fix findings in isolated worktrees. Use when auditing product feel, resilience, concurrency, or end-to-end UX across a repository.
+description: Audit a codebase for systems reliability and interaction-feel defects (deadlocks, latency, optimistic UI, graceful degradation, idempotency) via surface-partitioned subagents, with optional worktree fixes.
 ---
 
 # Systems & Feel Audit
