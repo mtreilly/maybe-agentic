@@ -111,6 +111,12 @@ def skill_checks(directory, name, local_source=False, bundle_root=None):
     description = fields.get('description', '').strip()
     if not description:
         issues.append(('error', f'{name}: missing description'))
+    else:
+        body_lines = len(text[header.end():].splitlines())
+        if len(description) > 320:
+            issues.append(('warning', f'{name}: description is {len(description)} chars (>320)'))
+        if body_lines > 120:
+            issues.append(('warning', f'{name}: SKILL.md body is {body_lines} lines (>120)'))
     # Check invocation-policy parity between SKILL.md and agents/openai.yaml on local sources.
     if local_source:
         disable_model = fields.get('disable-model-invocation', '').lower() == 'true'
@@ -252,6 +258,14 @@ def check(profiles, agents, scope):
             source_errors, source_warnings = split_issues(skill_checks(ROOT / source, name, local_source=True))
             errors.extend(source_errors)
             warnings.extend(source_warnings)
+    readme = ROOT / 'README.md'
+    if readme.is_file():
+        for raw_target in re.findall(r'\]\((<[^>]+>|[^\s)]+)(?:\s+[^)]*)?\)', readme.read_text()):
+            target = unquote(raw_target.strip('<>').split('#', 1)[0])
+            if not target or target.startswith('/') or re.match(r'^[\w+.-]+:', target):
+                continue
+            if ('.agents/skills/' in target or target.startswith('skills/')) and not (ROOT / target).exists():
+                errors.append(f'README.md: missing skill link target: {target}')
     installed = {entry.name for entry in canonical.iterdir()} if canonical.is_dir() else set()
     external_installed = sorted(installed & declared_external)
     unmanaged = sorted(installed - set(entries) - declared_external)
