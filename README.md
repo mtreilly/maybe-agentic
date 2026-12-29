@@ -80,6 +80,10 @@ From [janestreet/agent_skills](https://github.com/janestreet/agent_skills):
 
 - [socratic-tutor](.agents/skills/socratic-tutor/SKILL.md): structured Socratic tutoring to mastery with diagnostic placement, a 0–5 ASCII skill map, one-question-at-a-time reasoning drills, spaced review, and a final assessment. Included in the `personal` profile and `all`.
 
+From [joshp123/jjpstack](https://github.com/joshp123/jjpstack):
+
+- [deepseek-swarm](.agents/skills/deepseek-swarm/SKILL.md): run a parallel swarm of DeepSeek researchers (20 by default) across practical, academic, and adjacent-field sources, then synthesise every full report and prototype the strongest options. Includes `running-the-swarm.md` and `SOURCES.md`. Included in the `research` profile and `all`. Note that the upstream files cross-reference sibling `jjpstack` skills (`better`, `search-smuggling`, `raw-steering`, `picking-models`, `prompting-models`, `working-with-other-agents`) which are not installed here.
+
 From [vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop):
 
 - [agent-desktop](.agents/skills/agent-desktop/SKILL.md): operate desktop applications on macOS, Windows, and Linux through native accessibility trees. Explicit use only; opt-in specialist (`./setup.sh --skill agent-desktop`).

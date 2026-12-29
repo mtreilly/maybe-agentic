@@ -197,6 +197,12 @@
       "sourceType": "local",
       "computedHash": "68a87437fb48ae72f4e6ffd4ddd86e76167d3da3e2922200dc8a166ae7d97b93"
     },
+    "deepseek-swarm": {
+      "source": "joshp123/jjpstack",
+      "sourceType": "github",
+      "skillPath": "skills/deepseek-swarm/SKILL.md",
+      "computedHash": "ca6f72852378497514ecfe0083c0c839cfb0cb2c16749b956173e93b5715550b"
+    },
     "design-review": {
       "source": "./skills/design-review",
       "sourceType": "local",

@@ -44,6 +44,7 @@ jakubkrehel/skills better-typography
 jakubkrehel/skills better-ui
 jakubkrehel/skills better-writing
 janestreet/agent_skills socratic-tutor
+joshp123/jjpstack deepseek-swarm
 ./skills/ui-performance ui-performance
 ./skills/systematic-debugging systematic-debugging
 ./skills/codebase-design codebase-design

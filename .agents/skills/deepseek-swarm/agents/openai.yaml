@@ -1,0 +1,4 @@
+interface:
+  display_name: "DeepSeek swarm"
+  short_description: "Find and test practical and academic solutions"
+  default_prompt: "Use $deepseek-swarm to find how others have solved this problem and test what would work here."

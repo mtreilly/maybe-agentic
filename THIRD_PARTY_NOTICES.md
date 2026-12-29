@@ -13,6 +13,7 @@ file; this document covers material that arrived without one.
 | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) `security-audit` | `.agents/skills/security-audit/` | MIT |
 | [jakubkrehel/skills](https://github.com/jakubkrehel/skills) | `.agents/skills/{better-accessibility, better-colors, better-interface, better-layout, better-motion, better-typography, better-ui, better-writing}` | MIT |
 | [janestreet/agent_skills](https://github.com/janestreet/agent_skills) `socratic-tutor` | `.agents/skills/socratic-tutor/` | MIT |
+| [joshp123/jjpstack](https://github.com/joshp123/jjpstack) `deepseek-swarm` | `.agents/skills/deepseek-swarm/` | MIT |
 | [cloudflare/skills](https://github.com/cloudflare/skills) | `.agents/skills/{agents-sdk, artifacts, basin, cf-cli, cloudflare, cloudflare-app-bootstrap, cloudflare-email-service, cloudflare-one, cloudflare-one-migrations, durable-objects, flagship, frameworks-on-cloudflare, gateway-workers, k2, nextjs-on-cloudflare, programmable-flow-protection, sandbox-migrate-to-next, sandbox-next, sandbox-stable, turnstile-spin, web-perf, workers-best-practices, workers-development, workers-profiling, wrangler}` | Apache-2.0 |
 | [vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop) `agent-desktop` | `.agents/skills/agent-desktop/` | Apache-2.0 |
 | [@pierre/diffs](https://www.npmjs.com/package/@pierre/diffs) 1.5.2 (bundled build) | `.agents/skills/skill-doctor/assets/pierre-diffs.js` | Apache-2.0 |
@@ -546,6 +547,36 @@ Source: https://github.com/janestreet/agent_skills
 The MIT License
 
 Copyright (c) 2026 Jane Street Group, LLC <opensource-contacts@janestreet.com>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+---
+
+## joshp123/jjpstack
+
+Source: https://github.com/joshp123/jjpstack
+
+```text
+MIT License
+
+Copyright (c) 2026 joshp123
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
