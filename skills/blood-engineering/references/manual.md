@@ -1,4 +1,4 @@
-# Blood v0.0.25 Engineering Field Manual
+# Blood v0.0.28+ Engineering Field Manual
 
 Empirical reference distilled from porting and optimising ~122k LOC of Blood (`hand-puppets-blood`, 46 commits, 21 packages) alongside production Blood repos (`hydraulics`, `cradle`, `somewhere-net-blood`).
 
@@ -7,7 +7,7 @@ Empirical reference distilled from porting and optimising ~122k LOC of Blood (`h
 ## 1. Toolchain Setup & Platform Gotchas
 
 ### Required Tools
-- **Blood `0.0.25`** (`~/.blood/bin/blood`), keeping `blood` and its precompiled `std-store/` together.
+- **Blood `0.0.28+`** (`~/.blood/bin/blood`), keeping `blood` and its precompiled `std-store/` together. (Note: `blood daemon` was retired after `v0.0.25` in favour of fast one-shot persistent-store runs.)
 - **Clang 16+** (`$BLOOD_CC`, e.g. `clang` or `clang-21`).
 - **`wasm-ld`** (`$BLOOD_WASM_LD`) for `--target wasm32-unknown-unknown` (from `lld` or rustup's `gcc-ld/wasm-ld`).
 - **Binaryen `wasm-opt`** for release WASM size/speed passes.
@@ -89,7 +89,7 @@ Measured with `blood --self-profile` and `BLOOD_TEST_PROFILE=1` on a 122k-LOC wo
 
 | Operation | Slow Pattern | Fast Pattern | Root Cause |
 |---|---|---|---|
-| `blood check` | `2.58s` (cold DB) | `0.04s` (1-line) / `0.03s` (`BLOOD_DAEMON=1`) | Cold DB rebuilds store (`64×` slower) |
+| `blood check` | `2.58s` (cold DB) | `0.04s` (1-line warm persistent DB) | Cold DB rebuilds store (`64×` slower); daemon retired after `v0.0.25` |
 | `blood test` (1 pkg) | `5.69s` (`.blood` file arg) | `1.05s` (`pkg/<name>`) / `0.18s` warm | File args trigger `5×` reachability scan |
 | `blood test --engine vm` | `66.26s` + 4 fuel traps | `0.18s–1.05s` (`native`) | Physics/game loops hit VM fuel trap 7 |
 | Workspace `blood test` (repeat) | `5.19s–24.07s` (36 uncached) | `0.05s` (`--skip-tag fuzz,uncached`, 318/318 cached) | Uncached FFI/clock/fork tests force cohort link |
