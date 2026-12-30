@@ -33,7 +33,7 @@ Every CLI command below except `blob` accepts the global `--json` flag.
 | MCP tool | Purpose | CLI equivalent |
 | --- | --- | --- |
 | `wiretap_report` | Cross-agent rollup of sessions, calls, tokens, cache %, workspaces, tools, `slow_tools` (`avg`, `p95`, `max`, `>60s`, `near_10m`), unpriced LLM calls, and top anomalies. | `wiretap report --since-hours 24 --json` (or `--since-days 7`) |
-| `wiretap_anomalies` | Silence-by-default check for guard blocks, near-10m timeouts, loop/long-wait warnings, true cache invalidations, and sessions meeting the error threshold. | `wiretap anomalies --since-hours 24 --min-errors 5 --json` (`--strict` exits non-zero if any match) |
+| `wiretap_anomalies` | Silence-by-default check for guard blocks, near-10m timeouts, loop/long-wait warnings, true cache invalidations, and sessions meeting the error threshold. | `wiretap anomalies --since-hours 24 --min-errors 5 --json` (or `--since-days 7` / MCP `since_days`; `--strict` exits non-zero if any match) |
 | `wiretap_sessions` | Recent sessions in the ledger. Filter by lane (`wire_proxy`, `hook`, `sa_import`) or agent (`claude_code`, `codex`, `antigravity`, `t3_code`, `opencode`, `mistral_vibe`). | `wiretap sessions --limit 20 --lane wire_proxy --agent claude_code --json` |
 | `wiretap_brief` | ~200-token digest of calls, tokens, cache hit %, cost, TTFB p50/p95, models, hosts, lanes, top tools, anomalies, and up to 5 recent errors. | `wiretap brief --session <id> --json` (or `--run <id>`, `--since-mins <N>`) |
 | `wiretap_cache_check` | Per-stream LLM cache check filtering subagent resets and context spikes, reporting true drops with `agent_stream`, `idle_secs`, and TTL or prefix diagnosis. | `wiretap cache-check --session <id> --json` (or `--run <id>`) |
@@ -45,6 +45,8 @@ Extra CLI-only commands for low-level checks and maintenance:
 ```sh
 wiretap receipt --session <id> --limit 50 --json
 wiretap pricing --since-days 30 --json
+wiretap pricing init
+wiretap pricing reprice
 wiretap gc --ttl-days 14 --receipt-ttl-days 90
 ```
 
