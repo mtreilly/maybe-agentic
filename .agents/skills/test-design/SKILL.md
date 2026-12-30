@@ -29,6 +29,7 @@ Prioritize cases that actually fail in production over repetitive happy-path var
 - **State and ordering:** Retries, idempotency, cancellation, concurrent updates, and stale completions.
 - **Error propagation:** Upstream failures, timeouts, and partial failures leave state consistent rather than silently succeeding.
 - **Async determinism:** Wait on observable conditions or controlled clocks; never rely on arbitrary sleeps.
+- **Match the test engine to the risk:** Use property-based tests (`proptest`, `fast-check`, `tear-pbt`, `std.Tape`) for parsers, codecs, watermarks, and pure invariants. Use deterministic state-machine or model tests (`tear`, `proptest-state-machine`, `fc.commands`, `pkg/verify`) with reusable fault-injecting fakes (`test_support` / `createTestEnv({ faults })`) for stateful protocols, daemons, queues, and concurrent handlers. Ensure every randomised or simulation failure prints one copy-pasteable replay seed or token.
 
 ## Implement and verify
 

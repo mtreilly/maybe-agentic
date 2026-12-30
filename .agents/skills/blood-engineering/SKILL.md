@@ -1,11 +1,11 @@
 ---
 name: blood-engineering
-description: Build, optimise, test, and review Blood (v0.0.25) projects with fast incremental dev loops, verdict-cache tagging, thin-vs-full LTO/PGO/WASM tuning, and static hygiene gates. Complements the built-in `blood` language skill.
+description: Build, optimise, test, and review Blood (v0.0.28+) projects with fast incremental dev loops, verdict-cache tagging, thin-vs-full LTO/PGO/WASM tuning, and static hygiene gates. Complements the built-in `blood` language skill.
 ---
 
 # Blood Engineering
 
-Field playbook for building, optimising, and maintaining Blood `0.0.25` workspaces. Pair this with the compiler's own skill (`~/.blood/default/share/skill/SKILL.md`) and offline docs (`blood guide <topic>`, `blood map --sig 'std.*'`, `blood show --docs <sym>`).
+Field playbook for building, optimising, and maintaining Blood `0.0.28+` workspaces. Pair this with the compiler's own skill (`~/.blood/default/share/skill/SKILL.md`) and offline docs (`blood guide <topic>`, `blood map --sig 'std.*'`, `blood show --docs <sym>`).
 
 Read the deeper references when you need specifics:
 - [Full Field Manual](references/manual.md): syntax/ownership/parity traps, measured build/cache costs, native + WASM + PGO + `wasm-opt` performance playbook, and multi-agent review patterns.
@@ -15,7 +15,7 @@ Read the deeper references when you need specifics:
 
 1. **Unlearn Rust and TypeScript syntax.** No `use`, `impl`, `self`, `let mut`, `as`, `::`, or `/* */`. Use qualified dot paths (`core.math.sin`), free methods (`pub fn Foo.bar(mut me: Foo)`), bare mutable `let`, `.to_f64()`, call-site `mut`/`move` modes, and `//` comments only.
 2. **Use Blood's persistent default store.** Never invent throwaway `BLOOD_DB=/tmp/blood-db-*` or `mktemp -d` DBs in normal dev loops (cold DBs are `64×` slower: `2.58s` vs `0.04s` incremental `check`). Only isolate `BLOOD_DB` for parallel subagents or parallel build targets, always **outside the Git checkout** and **`chmod 0700`** (Blood refuses DBs inside checkouts and group-writable `0775` directories).
-3. **Use `BLOOD_DAEMON=1` for local serial work.** `blood daemon start` cuts warm `blood check` from `0.79s` to `0.03s`.
+3. **Rely on one-shot runs (do not use `blood daemon`).** Blood retired `compiler/drive/daemon` after `v0.0.25` in favour of fast one-shot persistent-store runs (`~0.04s–0.2s` warm incremental `blood check`). Drop stale `BLOOD_DAEMON=1` / `blood daemon start` commands from scripts.
 4. **Target packages, never `.blood` files, in `blood test`.** Run `blood test pkg/<name>` (`0.18s–1.05s`), never `blood test pkg/<name>/file.blood` (`5.1s–5.7s` call-graph reachability scan).
 5. **Tag uncacheable and fuzz tests.** Put `@tag("fuzz")` on `(seed: u64)` tests and `@tag("uncached")` on any test using `extern service` FFI, `std.perf.now_ns()`, or `fork {`. Even one uncached test forces its entire cohort to re-emit and link on every run. Inner loops run `blood test --skip-tag fuzz,uncached` (`0.05s` repeat for 318 pure tests); release/CI runs plain `blood test`.
 6. **Split LTO by tier.** Use `--dev` (`1.28s`) or `--release --opt z --lto thin` (`1.34s` incremental) for dev, watchers, and PR checks. Reserve `--lto full` (`10s–16s`, `80%–92%` single-threaded `wasm-ld`) and Binaryen `wasm-opt --converge` for `pre-push`, `dist`, and release benchmarks.

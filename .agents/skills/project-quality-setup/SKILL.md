@@ -27,6 +27,13 @@ A request for recommendations produces a proposal. A request to set up the check
 
 Provide a cheap development command and a comprehensive command where the project needs both. Have hooks, CI, and agent adapters call shared executable owners rather than duplicate check logic. Document what each mode actually covers, whether it changes files, and whether it needs services or network access. Required missing tools and missing input must not become a pass.
 
+### Day-one scaffold checklist (Rust & TypeScript)
+
+- **Compact `AGENTS.md` + `.offcut/contracts.toml`:** Keep `AGENTS.md` `<= 150` lines with a Canonical Owners ("Already Exists") table and exact `make check` / single-test replay commands; store path-scoped traps and error triggers in `.offcut/contracts.toml`.
+- **Mechanical I/O boundaries + planted proof:** In Rust, add `clippy.toml` (`allow-unwrap-in-tests`, `allow-expect-in-tests`, `disallowed-methods` for ambient `time`, `files`, `process`, and unowned `spawn` with `home(<class>)` / `debt(<class>)` reasons) plus a planted-violation check proving every banned path resolves. In TypeScript, enforce raw clock/random/FS/network/spawn boundaries outside `src/adapters/` (or `src/runtime/`) via `vite-plus` (`vp check`), `oxlint`/`biome`, or `ast-grep` with a planted test.
+- **Reusable fault-injecting fakes:** Ship `FakeClock`, seeded `FakeRng`, and fault-injectable storage/transport doubles (`test_support` / `createTestEnv({ faults })`) right beside the boundary interface so failure tests take one import.
+- **Fast tiered loops:** Wire `make check` (< 5s inner loop, deterministic/fixed-seed tests, no full LTO, `make fmt` check-only) separately from `make fuzz` / `make dist` (deep sweeps, full LTO, E2E). Seed at least one property or state-machine test (`proptest`, `fast-check`, or `tear`) that prints a single copy-pasteable replay seed/token on failure.
+
 Execute relevant checks and demonstrate that newly introduced guards reject a credible violation and accept a valid case. Use isolated fixtures where possible. Preserve nonzero exit status through wrappers; report skipped or blocked checks explicitly.
 
 Deliver changed paths or the proposal, commands, verification results, and outstanding prerequisites. Publishing, committing, or writing to external trackers follows the user's requested scope.
