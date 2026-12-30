@@ -88,6 +88,7 @@ joshp123/jjpstack deepseek-swarm
 ./skills/agent-centre-discord agent-centre-discord
 ./skills/fourier-style-explainer fourier-style-explainer
 ./skills/wiretap wiretap
+./skills/offcut offcut
 ./skills/shelf shelf
 ./skills/perfetto-trace perfetto-trace
 ./skills/blood-engineering blood-engineering
