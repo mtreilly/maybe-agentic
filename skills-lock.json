@@ -322,6 +322,11 @@
       "skillPath": "skills/nextjs-on-cloudflare/SKILL.md",
       "computedHash": "dafb5da977564e8832e0fbcecf734bcbedf9b0307ac0968c023ad619d800644e"
     },
+    "offcut": {
+      "source": "./skills/offcut",
+      "sourceType": "local",
+      "computedHash": "f2d5a22fd99dd8fca99d79e80474b33e81c4c7a8678c3d692d3924000c02c7f2"
+    },
     "perfetto-trace": {
       "source": "./skills/perfetto-trace",
       "sourceType": "local",
