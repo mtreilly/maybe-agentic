@@ -1,16 +1,32 @@
-# Blood v0.0.28+ Engineering Field Manual
+# Blood Engineering Field Manual
 
-Empirical reference distilled from porting and optimising ~122k LOC of Blood (`hand-puppets-blood`, 46 commits, 21 packages) alongside production Blood repos (`hydraulics`, `cradle`, `somewhere-net-blood`).
+Version-agnostic empirical reference distilled from porting and optimising ~122k LOC of Blood (`hand-puppets-blood`, 46 commits, 21 packages) alongside production Blood repos (`hydraulics`, `cradle`, `somewhere-net-blood`). Measurements below reflect the `hand-puppets-blood` baseline captured during the `0.0.25` release era; treat exact timings as order-of-magnitude guidance and re-measure on your active toolchain with `blood --self-profile` and `blood bench`.
 
 ---
 
-## 1. Toolchain Setup & Platform Gotchas
+## 1. Toolchain Setup, Fork Isolation & Platform Gotchas
 
 ### Required Tools
-- **Blood `0.0.28+`** (`~/.blood/bin/blood`), keeping `blood` and its precompiled `std-store/` together. (Note: `blood daemon` was retired after `v0.0.25` in favour of fast one-shot persistent-store runs.)
+- **Blood** (stock release via `~/.blood/bin/blood`, pinned `~/.blood/toolchains/v<ver>/blood`, or a local fork binary), keeping `blood` and its precompiled `std-store/` together. Note: `blood daemon` and `BLOOD_DAEMON` were removed in `v0.0.27` in favour of fast one-shot persistent-store runs.
+- **Active toolchain docs (always match your binary):**
+  - Built-in drift-tested skill: `~/.blood/toolchains/v<ver>/share/skill/SKILL.md` (where `<ver>` matches `blood --version`; for a fork build, use its adjacent `share/skill/SKILL.md`).
+  - Offline guides & help: `blood guide`, `blood guide std`, `blood guide upgrading`, and `blood --help-all`.
+  - Do not assume `~/.blood/default` matches a workspace pin or local fork.
 - **Clang 16+** (`$BLOOD_CC`, e.g. `clang` or `clang-21`).
 - **`wasm-ld`** (`$BLOOD_WASM_LD`) for `--target wasm32-unknown-unknown` (from `lld` or rustup's `gcc-ld/wasm-ld`).
 - **Binaryen `wasm-opt`** for release WASM size/speed passes.
+
+### Upgrading, Packages & Offline Flags
+- **Upgrading across releases:** Run `blood rewrite --to <ver>` (preview by default; pass `--from <ver>` on unpinned workspaces and `--apply` to write) and consult `blood guide upgrading`.
+- **First-party package catalogue:** Run `blood pkg search [QUERY]` offline before writing helpers. Notable early FFI-backed crypto/TLS options include `crypto.awslc` and `tls.awslc` (`blood pkg search awslc`).
+- **Offline mode:** Pass `--offline` (on `check`, `test`, `build`, `run`, `pkg`, and `update`) or set `BLOOD_OFFLINE` to avoid network traffic in reproducible/air-gapped loops.
+
+### Fork & Multi-Compiler Isolation
+When running a local fork (or a pinned release binary) alongside stock `blood`, never share a store or cache directory:
+1. Unset any ambient `BLOOD_DB` (`unset BLOOD_DB`) before exporting your dedicated path.
+2. Set `BLOOD_TOOLCHAIN=local` so the compiler executes itself instead of dispatching to another installed toolchain.
+3. Isolate `BLOOD_CACHE_DIR` per compiler binary identity (for example, keyed by a short `sha256sum` prefix of `readlink -f "$BLOOD_BIN"`) so fork and stock artifacts never collide in `~/.cache/blood`.
+4. Ensure both `BLOOD_DB` and `BLOOD_CACHE_DIR` are outside the Git checkout and `chmod 0700`.
 
 ### Platform Quirks
 - **Linux `ld.bfd` TLS mismatch (`--dev` native link):** Without `ld.lld`, default `--dev` native linking can fail against GNU `/usr/bin/ld.bfd` on `__blood_heap_allocs` / `__blood_arena_base` TLS sections. Install `lld` or build/test native targets with `--release`.
@@ -23,27 +39,16 @@ Empirical reference distilled from porting and optimising ~122k LOC of Blood (`h
 
 ---
 
-## 2. Writing Idiomatic Blood (Unlearning Rust & TypeScript)
+## 2. Language, Ownership & Parity Traps
 
-### 2.1 Recurring Syntax Mistakes
-
-| Wrong (Rust / TS habit) | Correct Blood `0.0.25` |
-|---|---|
-| `use core::math::sin` | Qualified dot paths (`core.math.sin`); no `use` statements |
-| `impl Foo { fn bar(&mut self) }` | Free methods: `pub fn Foo.bar(mut me: Foo) { ... }` (avoid `self`) |
-| `let mut x = 0` | `let x: i64 = 0` (mutable by default) |
-| `x as f64` / `10u8` | `x.to_f64()` / `10` (annotate one side if inference is ambiguous) |
-| `/* block comment */` | `//` and `///` only (`/* */` fails to parse) |
-| `f(x)` for `mut`/`move` params | `f(mut x)` / `f(move x)` (dot-calls `x.push(v)` pass `mut` automatically) |
-| `s.len` / `v.len` | `s.len()` / `v.len()` / `m.len()` |
-| `v.get(i)?` expecting borrow | `v.get_view(i)` (borrows `Option<view T>`) or `v[i]` (borrows, traps OOB); `.get(i)` clones on hit |
-| `Option.Some { value: x }` | `.Some(x)`, `.None`, `.Ok(v)`, `.Err(e)` |
-| 2-arm `match` returning `bool` | `if (x is .Some(v))` or `let .Some(v) = x else { return }` |
-| `catch { _ => () }` | `f() catch { MyErr { .. } => fb }` or `f() ?? fb` |
-| `fn f() needs { S } -> U` | `fn f() -> U needs { S } fails { E }` (`needs`/`fails` follow `-> U`) |
-| `fn(x) { captured }` stored | Stored `fn(..)` closures cannot capture; use enum-tagged state machines + `match` |
-| `copy struct Foo` | `@derive(Copy) pub struct Foo` (only for small `<= 64 B` flat structs) |
-| Writing another namespace's field | Sealed (`sealed_field_write`); call a mutating method on the owning package |
+### 2.1 Syntax Source of Truth
+Do **not** maintain a duplicate syntax table here — Blood evolves rapidly before 1.0, and the active toolchain ships its own drift-tested table. Always consult:
+- `~/.blood/toolchains/v<ver>/share/skill/SKILL.md` (for `<ver>` reported by `blood --version`)
+- `blood guide` (core laws, workflow, idioms)
+- `blood guide std` (exact `std` signatures)
+- `blood guide upgrading` + `blood rewrite --to <ver>` (migration passes)
+- `blood --help-all` (all verbs and flags)
+- `blood pkg search [QUERY]` (offline first-party packages, including `crypto.awslc` and `tls.awslc`)
 
 ### 2.2 Ownership, Memory & Capabilities
 - **Zero-RC 24-byte buffers:** `Vec<T>` and `str` (`<= 23 B` inline SSO) have unique ownership and zero hidden refcounts or CoW. Use `std.mem.take` / `std.mem.replace` to move fields out of a `mut` struct without cloning.
@@ -89,7 +94,7 @@ Measured with `blood --self-profile` and `BLOOD_TEST_PROFILE=1` on a 122k-LOC wo
 
 | Operation | Slow Pattern | Fast Pattern | Root Cause |
 |---|---|---|---|
-| `blood check` | `2.58s` (cold DB) | `0.04s` (1-line warm persistent DB) | Cold DB rebuilds store (`64×` slower); daemon retired after `v0.0.25` |
+| `blood check` | `2.58s` (cold DB) | `0.04s` (1-line warm persistent DB) | Cold DB rebuilds store (`64×` slower); `blood daemon` removed in `v0.0.27` |
 | `blood test` (1 pkg) | `5.69s` (`.blood` file arg) | `1.05s` (`pkg/<name>`) / `0.18s` warm | File args trigger `5×` reachability scan |
 | `blood test --engine vm` | `66.26s` + 4 fuel traps | `0.18s–1.05s` (`native`) | Physics/game loops hit VM fuel trap 7 |
 | Workspace `blood test` (repeat) | `5.19s–24.07s` (36 uncached) | `0.05s` (`--skip-tag fuzz,uncached`, 318/318 cached) | Uncached FFI/clock/fork tests force cohort link |
@@ -111,6 +116,7 @@ Even one uncached test in `pkg/core` re-emits and links the entire `core` cohort
 - Set `SHELL := /usr/bin/env bash` and `.SHELLFLAGS := -euo pipefail -c` in `Makefile` so compound recipes fail immediately on any non-zero exit.
 - Validate explicit `BASE=<ref>` via `git rev-parse --verify` and fail loudly instead of silently returning 0 changed packages.
 - Never put wildcard `rm -rf /tmp/blood-db-*` in `cache-prune`; prune only via `blood cache prune --max-gb 4` and opt-in project-local cache dirs.
+- When build scripts run a local fork or pinned binary, unset ambient `BLOOD_DB`, set `BLOOD_TOOLCHAIN=local`, and key `BLOOD_CACHE_DIR` by compiler binary identity.
 - In file watchers (`dev-watch.sh`), compare a file fingerprint before and after each rebuild so saves arriving mid-build trigger a coalesced follow-up rebuild instead of being lost by one-shot `inotifywait`.
 
 ---
@@ -132,7 +138,7 @@ Across 25 parity workloads vs TypeScript + Rust WASM (5 interleaved rounds on an
 
 ### Compiler Flags, PGO & WASM Size
 - **Native:** `--lto thin` gives `+10.5%` quickly; `--opt 3 --lto full` + 2-stage LLVM PGO (`--pgo generate=DIR` -> `llvm-profdata merge` -> `--pgo use=merged.profdata`) gives **`+21%–28%`** over `--release` *and* a smaller binary (`3.47 MB` vs `3.86 MB`). Avoid blindly defaulting to `BLOOD_CPU=native` / `x86-64-v4` (regressed `world3d.magic` on AMD EPYC AVX-512).
-- **WASM flags:** `--lto thin` is a fast dev mode (`1.34s` incremental) but a size no-op on `wasm32` in Blood `0.0.25`. Use `--lto full` + Binaryen `wasm-opt` for release cuts (`-9%` to `-25%` raw size, `+14%–23%` speed at `-O4`). Mandatory `wasm-opt` flags for Blood `0.0.25`:
+- **WASM flags:** `--lto thin` is a fast dev mode (`1.34s` incremental), though it was a size no-op on `wasm32` in the measured `0.0.25` baseline (re-verify on newer releases). Use `--lto full` + Binaryen `wasm-opt` for release cuts (`-9%` to `-25%` raw size, `+14%–23%` speed at `-O4`). Mandatory `wasm-opt` feature flags for Blood WASM output:
   ```text
   --enable-simd --enable-bulk-memory --enable-nontrapping-float-to-int --enable-sign-ext --enable-mutable-globals
   ```
@@ -142,7 +148,7 @@ Across 25 parity workloads vs TypeScript + Rust WASM (5 interleaved rounds on an
 
 ## 5. Multi-Agent Workflow & Review Patterns
 
-1. **Disjoint file ownership + isolated `BLOOD_DB`:** Parallel workers must own disjoint files and each use a dedicated `0700` `BLOOD_DB` outside the checkout so they never contend on the store lock.
+1. **Disjoint file ownership + isolated `BLOOD_DB` (and `BLOOD_CACHE_DIR`):** Parallel workers must own disjoint files and each use a dedicated `0700` `BLOOD_DB` outside the checkout so they never contend on the store lock. If workers test different compiler binaries or forks, also set `BLOOD_TOOLCHAIN=local` and isolate `BLOOD_CACHE_DIR` per compiler identity.
 2. **Audit package seams for dropped wires:** Agents routinely satisfy the type checker at seams by writing `let _ = ...` or `_ => {}` on replay decisions, transport outboxes, or sound cues. Check every discarded return value.
 3. **Require multi-frame progression tests:** Single-frame smoke checks passed while a WASM wrapper recreated fresh game state on every frame. Test 120–240 frame progression and reset semantics explicitly.
 4. **Harden browser/JS host harnesses:**
