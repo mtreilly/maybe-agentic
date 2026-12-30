@@ -300,6 +300,16 @@
       "skillPath": "skills/k2/SKILL.md",
       "computedHash": "8cdfb3bdcb996732d4cd3e33587ed10f391d0d5dbd8f18bf6dec63d2a9f07b2e"
     },
+    "lead-workflow": {
+      "source": "./skills/lead-workflow",
+      "sourceType": "local",
+      "computedHash": "958ecbeb56f7b1970ab7934d865b81f12fc83297c5d73a46e9c19cea41d46497"
+    },
+    "lead-workflow-short": {
+      "source": "./skills/lead-workflow-short",
+      "sourceType": "local",
+      "computedHash": "2617d43f14f0e752690788f59827e84c7be434c1036956df759814e3e0eefbc7"
+    },
     "mobile-native": {
       "source": "emilkowalski/skills",
       "sourceType": "github",

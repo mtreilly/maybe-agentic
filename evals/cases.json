@@ -112,6 +112,8 @@
     {"prompt": "Spawn 20 DeepSeek researchers to investigate every practical and academic way others have solved this problem before we pick an approach", "expected": ["deepseek-swarm"], "cluster": "research"},
     {"prompt": "Save a handoff for a fresh session", "expected": ["handoff"], "explicit": true, "cluster": "explicit-only"},
     {"prompt": "Run a multi-model ablation to evaluate our AGENTS.md", "expected": ["agents-md-eval"], "explicit": true, "cluster": "explicit-only"},
+    {"prompt": "Use lead-workflow to run this multi-phase plan with parallel subagents and a critically vetted cross-provider review", "expected": ["lead-workflow"], "explicit": true, "cluster": "explicit-only"},
+    {"prompt": "Use lead-workflow-short for these next two phases", "expected": ["lead-workflow-short"], "explicit": true, "cluster": "explicit-only"},
     {"prompt": "Explain this function in one sentence", "expected": [], "cluster": "negative"},
     {"prompt": "Change this button label to Save", "expected": [], "cluster": "negative"}
   ]

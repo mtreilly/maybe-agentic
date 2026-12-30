@@ -1,0 +1,5 @@
+interface:
+  display_name: "Lead Workflow (Short)"
+  short_description: "Compact lead, parallel workers, and critically vetted review"
+policy:
+  allow_implicit_invocation: false

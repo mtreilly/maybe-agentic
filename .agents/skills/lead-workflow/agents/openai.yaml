@@ -1,0 +1,5 @@
+interface:
+  display_name: "Lead Workflow"
+  short_description: "Lead-orchestrated parallel workers with critical cross-provider review"
+policy:
+  allow_implicit_invocation: false

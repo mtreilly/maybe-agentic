@@ -91,3 +91,5 @@ joshp123/jjpstack deepseek-swarm
 ./skills/shelf shelf
 ./skills/perfetto-trace perfetto-trace
 ./skills/blood-engineering blood-engineering
+./skills/lead-workflow lead-workflow
+./skills/lead-workflow-short lead-workflow-short
