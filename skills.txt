@@ -94,3 +94,5 @@ joshp123/jjpstack deepseek-swarm
 ./skills/blood-engineering blood-engineering
 ./skills/lead-workflow lead-workflow
 ./skills/lead-workflow-short lead-workflow-short
+./skills/genealogy-research genealogy-research
+./skills/irish-genealogy irish-genealogy

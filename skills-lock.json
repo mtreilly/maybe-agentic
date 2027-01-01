@@ -268,6 +268,11 @@
       "skillPath": "skills/gateway-workers/SKILL.md",
       "computedHash": "02646524e8b92c142519f743848014704eac093b688fc824caa43ee47e9d6f35"
     },
+    "genealogy-research": {
+      "source": "./skills/genealogy-research",
+      "sourceType": "local",
+      "computedHash": "246bea8fa6bd526b903c088494f43b823897e567bc0916a695cb47fde64e2d14"
+    },
     "handoff": {
       "source": "./skills/handoff",
       "sourceType": "local",
@@ -293,6 +298,11 @@
       "source": "./skills/interrogate",
       "sourceType": "local",
       "computedHash": "6ce4b89f1dc63ecbe0a87de28b64048fb91448f7d297e58ae86811d02fe470b0"
+    },
+    "irish-genealogy": {
+      "source": "./skills/irish-genealogy",
+      "sourceType": "local",
+      "computedHash": "5fe62cef4610204d78cd44c9e2182fce2bb6e00ac3346c0186be4a0a1d787132"
     },
     "k2": {
       "source": "cloudflare/skills",
